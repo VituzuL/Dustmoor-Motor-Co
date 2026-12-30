@@ -1,5 +1,7 @@
 # Dustmoor Motor Co.: the data of a motorcycle company, end to end
 
+**English** | [Português](README.pt-BR.md)
+
 **Dustmoor** builds old-school custom motorcycles. The company does not exist. I invented it to show how I work with data from start to finish: how it is collected, cleaned, tested, explained and used.
 
 Code generates all the company data. No client or employer data, name, rule or code is in this repository. The market study is the one exception: it uses public data from the U.S. government.
@@ -37,6 +39,12 @@ flowchart LR
 
 The website is in [`docs`](docs).
 
+## The Power BI report
+
+[![Marketing page of the Power BI report: gauges, counters, a trend, bars by channel, a funnel and a table](docs/img/power-bi-marketing.jpg)](02-dashboards/power-bi)
+
+Code writes the whole report: model, 94 DAX measures, pages and charts. **[See the five pages](02-dashboards/power-bi)**.
+
 ## Run it
 
 You need Python 3.11 or later. The tests also need Node.js.
@@ -66,10 +74,6 @@ Then open http://localhost:8000.
 - The Snowflake and Databricks code did not run in a real account.
 - The n8n workflows did not run in a real n8n server. The tests run the code inside them.
 - The company data is simulated, so its results show the method and not what a real company would get.
-
-## Em português
-
-A **Dustmoor** é uma fábrica fictícia de motos custom. Eu a inventei para mostrar como trabalho com dados de ponta a ponta: banco em camadas, dashboards na web e em Power BI, testes, API, automações no n8n, previsão de falhas, estudo de mercado e um assistente de IA. Os dados da empresa são gerados por código, e o estudo de mercado usa dados públicos do governo dos Estados Unidos. Nada aqui vem de cliente ou empregador. O site tem versão em português.
 
 ---
 
