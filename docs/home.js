@@ -14,6 +14,14 @@ const PARTS = [
 ];
 $('#parts').innerHTML = PARTS.map(([name, text, href, big, what]) => `<li><a href="${href}"><span><b>${name}</b><span>${text}</span></span><span class="result"><b>${big}</b><span>${what}</span></span></a></li>`).join('');
 
+// The three models, with their real numbers from the gold layer
+const BIKES = { Coalrunner: ['coalrunner', 'Low, black and loud. The one that sells itself.', 'A low black motorcycle beside a concrete wall'], Nightjar: ['nightjar', 'White-wall tires and a small tank, for short rides after dark.', 'A black motorcycle with white-wall tires on a dark road'], 'Long Mile': ['long-mile', 'Leather bags and wide fenders, for people who do not turn back.', 'A classic motorcycle with leather bags in a street market'] };
+const YEAR = D.models.filter(r => r[0] > LAST - 365), units = YEAR.reduce((s, r) => s + r[2], 0);
+$('#models').innerHTML = Core.MODELS.map(m => {
+  const rows = YEAR.filter(r => r[1] === m), sold = rows.reduce((s, r) => s + r[2], 0), money = rows.reduce((s, r) => s + r[4], 0), [img, line, alt] = BIKES[m];
+  return `<figure><img src="img/${img}.jpg" width="1000" height="666" loading="lazy" alt="${alt}"><figcaption><h3>${m}</h3><p>${line}</p><dl><div><dt>Motorcycles sold</dt><dd>${fmt(sold)}</dd></div><div><dt>Share of sales</dt><dd>${fmt(sold / units, 'pct')}</dd></div><div><dt>Average price</dt><dd>${fmt(money / sold, 'money')}</dd></div></dl></figcaption></figure>`;
+}).join('');
+
 const state = { ...PERIODS['Last 90 days'], metric: 'revenue', channel: null, line: null, model: null };
 const current = () => state.metric;
 const choose = (dim, v) => { state[dim] = state[dim] === v ? null : v; render(); };

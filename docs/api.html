@@ -1,30 +1,41 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API - Dustmoor</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%231e1e1c%22 stroke=%22%23d8cbb3%22 stroke-width=%222%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia%22 font-weight=%22bold%22 font-size=%2219%22 fill=%22%23d8cbb3%22 text-anchor=%22middle%22%3ED%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Libre+Franklin:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css">
-</head><body><main class="wrap"><div class="intro"><h1>Ask the warehouse over HTTP</h1><p>Other systems read the metrics and send leads through this API. GitHub Pages cannot run a server, so this page replays answers that the real API gave. To run it, see <a href="https://github.com/VituzuL/Dustmoor-Motor-Co/tree/main/07-rest-api">07-rest-api</a>.</p></div>
+</head><body><main class="wrap"><div class="intro"><h1>The parts counter</h1><p>You do not walk into the stock room to get a part. You go to the counter, show your card and ask. An API is that counter, for numbers. Another system shows its key, asks for one number and gets the answer. Nobody opens the warehouse.</p></div>
 <div class="chips" id="pick" role="group" aria-label="Request"></div>
-<section class="card"><header><h3 id="name"></h3></header><pre id="call"></pre>
-<p style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px"><button class="act" id="send">Send request</button><button class="pill" id="next" hidden>Get the next page</button><b id="status" aria-live="polite"></b></p>
-<pre id="answer" tabindex="0" aria-label="Answer" style="max-height:430px;overflow:auto;min-height:120px"></pre></section>
+<section class="counter" id="counter" aria-live="polite"><div><h2>Who asks</h2><p id="who"></p><b id="name"></b></div><i></i><div><h2>The counter</h2><p id="check"></p><b id="status"></b></div><i></i><div><h2>What comes back</h2><p id="plain"></p></div></section>
+<section class="card"><header><h3>What the two computers say to each other</h3><p>The same request and answer, without the translation.</p></header><pre id="call"></pre>
+<pre id="answer" tabindex="0" aria-label="Answer" style="max-height:330px;overflow:auto;min-height:120px"></pre>
+<p style="margin-top:14px"><button class="pill" id="next" hidden>Get the next page</button></p></section>
+<p class="note">GitHub Pages cannot run a server, so this page replays answers that the real API gave. To run it, see <a href="https://github.com/VituzuL/Dustmoor-Motor-Co/tree/main/07-rest-api">07-rest-api</a>.</p>
 <section><h2 style="margin-bottom:14px">What makes it safe to depend on</h2><div id="why"></div></section></main>
 <script src="pt.js"></script><script src="data.js"></script><script src="core.js"></script><script src="ui.js"></script><script>
 const get = f => fetch(`api/v1/${f}.json`).then(r => { if (!r.ok) throw new Error(`The file ${f}.json did not load (${r.status}).`); return r.json(); });
 let calls = [], now;
-function choose(c) {
+const best = list => list.reduce((x, y) => y.value > x.value ? y : x), sum = list => list.reduce((s, x) => s + x.value, 0);
+// who asks, and the answer in plain words
+const STORY = {
+  'How fresh is the data?': ['The website of a dealer, before it shows a number', x => `The data is good until ${Core.date(Core.idx(x.data_until))}.`],
+  'Which metrics exist?': ['A developer on the first day', x => `There are ${x.data.length} metrics to ask for. The first one is ${x.data[0].label}.`],
+  'Motorcycles sold by model in 2026': ['The app that the dealers use', x => `${best(x.data).key} sold the most: ${Core.fmt(best(x.data).value)} of ${Core.fmt(sum(x.data))} motorcycles.`],
+  'OEE by month in 2026': ['The screen on the factory wall', x => `The best month was ${Core.date(Core.idx(best(x.data).key + '-01')).replace(/ \d+,/, '')}: ${Core.fmt(best(x.data).value, 'pct')}.`],
+  'Latest closed deals': ['The accounting system, every night', x => `${x.data.length} deals. ${calls.some(c => c.title === now.title && c.page === now.page + 1) ? 'There are more on the next page.' : 'That was the last page of this example.'}`],
+  'A call without a key': ['A stranger with no card', () => 'Nothing. The door stays closed.'],
+  'A metric that does not exist': ['Someone who wants horsepower', () => 'No number, but a tip: where to find the list of metrics.'],
+};
+async function choose(c) {
   now = c;
   for (const b of $('#pick').children) b.setAttribute('aria-pressed', b.dataset.t === c.title);
-  $('#name').textContent = c.title + (c.page > 1 ? `, page ${c.page}` : '');
   $('#call').textContent = `curl "http://127.0.0.1:8000${c.path}"${c.key ? ' \\\n  -H "X-API-Key: $DUSTMOOR_API_KEY"' : ''}`;
-  $('#status').textContent = $('#answer').textContent = ''; $('#next').hidden = true;
-}
-async function send() {
+  $('#who').textContent = STORY[c.title][0]; $('#name').textContent = c.title + (c.page > 1 ? `, page ${c.page}` : '');
+  $('#check').textContent = c.status === 401 ? 'There is no key, so the API refuses.' : c.status === 404 ? 'The key is good, but this metric is not on the list.' : c.key ? 'The key is good. The API reads the gold layer and nothing else.' : 'This question needs no key.';
+  $('#status').textContent = `${c.status} ${{ 200: 'OK', 401: 'Unauthorized', 404: 'Not Found' }[c.status]}`; $('#status').className = c.status < 400 ? 'good' : 'bad';
+  const box = $('#counter'); box.className = 'counter'; void box.offsetWidth; box.className = `counter go-${c.status < 400 ? 'ok' : 'no'}`;
   try {
-    const body = await get(now.file);
-    $('#status').textContent = `${now.status} ${{ 200: 'OK', 401: 'Unauthorized', 404: 'Not Found' }[now.status]}`; $('#status').className = now.status < 400 ? 'good' : 'bad';
-    $('#answer').textContent = JSON.stringify(body, null, 2);
-    $('#next').hidden = !calls.some(c => c.title === now.title && c.page === now.page + 1);
-  } catch (e) { $('#status').className = 'bad'; $('#status').textContent = e.message; }
+    const body = await get(c.file); if (now !== c) return;
+    $('#answer').textContent = JSON.stringify(body, null, 2); $('#plain').textContent = STORY[c.title][1](body);
+    $('#next').hidden = !calls.some(x => x.title === c.title && x.page === c.page + 1);
+  } catch (e) { $('#plain').textContent = e.message; }
 }
-$('#send').onclick = send;
-$('#next').onclick = () => { choose(calls.find(c => c.title === now.title && c.page === now.page + 1)); send(); };
+$('#next').onclick = () => choose(calls.find(c => c.title === now.title && c.page === now.page + 1));
 $('#pick').onclick = e => { const c = calls.find(c => c.title === e.target.dataset.t); if (c) choose(c); };
 $('#why').innerHTML = tableOf(['Problem', 'What the API or its client does'], [
   ['A form sends the same lead twice', 'POST /v1/leads needs an Idempotency-Key. The second call returns the first answer.'],
@@ -32,5 +43,5 @@ $('#why').innerHTML = tableOf(['Problem', 'What the API or its client does'], [
   ['New deals arrive while someone reads the pages', 'Pages follow the last deal read, not a row number, so no deal repeats or disappears.'],
   ['A deal changes after the load', 'Each run reads the last three days again and updates the rows that exist.'],
   ['Someone calls without a key', 'The answer is 401. A server that has no key set stays closed.']], [0, 1]);
-get('index').then(x => { calls = x; $('#pick').innerHTML = x.filter(c => c.page === 1).map(c => `<button class="pill" data-t="${esc(c.title)}">${esc(c.title)}</button>`).join(''); choose(x[2]); send(); }).catch(e => $('#status').textContent = e.message);
+get('index').then(x => { calls = x; $('#pick').innerHTML = x.filter(c => c.page === 1).map(c => `<button class="pill" data-t="${esc(c.title)}">${esc(c.title)}</button>`).join(''); choose(x[2]); }).catch(e => $('#plain').textContent = e.message);
 </script></body></html>

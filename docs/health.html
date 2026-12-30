@@ -1,18 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data health - Dustmoor</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%231e1e1c%22 stroke=%22%23d8cbb3%22 stroke-width=%222%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia%22 font-weight=%22bold%22 font-size=%2219%22 fill=%22%23d8cbb3%22 text-anchor=%22middle%22%3ED%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Libre+Franklin:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body>
-<main class="wrap"><div class="intro"><h1>Break the warehouse</h1><p>A wrong number is worse than a late one. Choose an incident and see which test stops it before a leader reads it.</p></div>
+<main class="wrap live"><div class="intro"><h1>The company is this motorcycle</h1><p>The engine is the warehouse, the clutch is the tests, and the wheel is the dashboards. Break something and watch who notices, what stops and who gets the message.</p></div>
 <div class="chips" id="pick" role="group" aria-label="Incident"></div>
-<section class="card"><header><h3 id="name"></h3><p id="story"></p></header><p id="verdict" style="margin-bottom:12px" aria-live="polite"></p><div id="table"></div></section>
-<p class="note">These are real results. A script damages a copy of the warehouse, runs every test and rolls the damage back. See <code>06-data-health/incidents.py</code>.</p></main>
-<script src="pt.js"></script><script src="data.js"></script><script src="core.js"></script><script src="ui.js"></script><script>
+<section class="sim" id="sim"></section>
+<section class="card"><header><h3 id="name"></h3><p id="story"></p></header><p id="verdict" style="margin-bottom:12px"></p><div id="beats"></div><p class="key"><span><i style="background:var(--good)"></i>Test passed: a full beat</span><span><i style="background:var(--warn)"></i>Warning: a weak beat</span><span><i style="background:var(--bad)"></i>Failed: no beat</span></p><div id="table" style="margin-top:12px"></div></section>
+<p class="note">The test results are real, and the scene is a simulation: no message leaves this page. A script damages a copy of the warehouse, runs every test and rolls the damage back. See <code>06-data-health/incidents.py</code>.</p></main>
+<script src="pt.js"></script><script src="data.js"></script><script src="core.js"></script><script src="ui.js"></script><script src="engine.js"></script><script>
+const ride = Engine.start($('#sim'), { full: true });
 const H = Core.D.health, all = [{ name: 'Healthy warehouse', story: 'Nothing is broken. Every test passes and the dashboards can refresh.', checks: H.baseline }, ...H.incidents];
 $('#pick').innerHTML = all.map((x, i) => `<button class="pill" data-i="${i}">${esc(x.name)}</button>`).join('');
 function show(i) {
   const x = all[i], bad = x.checks.filter(c => !c.ok), stop = bad.some(c => c.severity === 'critical');
   for (const b of $('#pick').children) b.setAttribute('aria-pressed', +b.dataset.i === i);
+  ride(i ? x.name : null); $('#beats').innerHTML = Engine.strip(x.checks);
   $('#name').textContent = x.name; $('#story').textContent = x.story;
-  $('#verdict').innerHTML = !bad.length ? '<b class="good">✓ All tests pass. Safe to publish.</b>' : stop ? `<b class="bad">✕ Stopped. ${bad.length} test failed, so the dashboards keep the last good version.</b>` : `<b class="warn">! Published with a warning. ${bad.length} test failed, and the owner gets a message.</b>`;
+  $('#verdict').innerHTML = !bad.length ? '<b class="good">✓ All tests pass. Safe to publish.</b>' : stop ? `<b class="bad">✕ Stopped. ${bad.length} test${bad.length > 1 ? 's' : ''} failed, so the dashboards keep the last good version.</b>` : `<b class="warn">! Published with a warning. ${bad.length} test${bad.length > 1 ? 's' : ''} failed, and the owner gets a message.</b>`;
   $('#table').innerHTML = tableOf(['Test', 'Layer', 'Severity', 'Bad rows', 'Result'], [...x.checks].sort((a, b) => a.ok - b.ok).map(c => [c.name, c.layer, c.severity, Core.fmt(c.bad_rows), { html: c.ok ? '<span class="good">✓ Pass</span>' : `<b class="${c.severity === 'critical' ? 'bad' : 'warn'}">${c.severity === 'critical' ? '✕ Fail' : '! Warning'}</b>` }]));
 }
 $('#pick').onclick = e => e.target.dataset.i && show(+e.target.dataset.i);
-show(1);
+show(0);
 </script></body></html>
