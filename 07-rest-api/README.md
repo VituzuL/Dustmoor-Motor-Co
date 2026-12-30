@@ -16,4 +16,4 @@ Open http://127.0.0.1:8000/docs for the interactive documentation.
 | A deal changes after the load | Each run reads the last three days again and updates the rows that exist |
 | Someone calls without a key | The answer is 401. A server without a key stays closed |
 
-GitHub Pages cannot run a server. [`snapshot.py`](snapshot.py) saves real answers of the API, and the site replays them.
+The site has no server. [`snapshot.py`](snapshot.py) saves real answers of the API, and the site replays them.

@@ -5,7 +5,7 @@
 <section class="card"><header><h3>What the two computers say to each other</h3><p>The same request and answer, without the translation.</p></header><pre id="call"></pre>
 <pre id="answer" tabindex="0" aria-label="Answer" style="max-height:330px;overflow:auto;min-height:120px"></pre>
 <p style="margin-top:14px"><button class="pill" id="next" hidden>Get the next page</button></p></section>
-<p class="note">GitHub Pages cannot run a server, so this page replays answers that the real API gave. To run it, see <a href="https://github.com/VituzuL/Dustmoor-Motor-Co/tree/main/07-rest-api">07-rest-api</a>.</p>
+<p class="note">The site has no server, so this page replays answers that the real API gave. To run it, see <a href="https://github.com/VituzuL/Dustmoor-Motor-Co/tree/main/07-rest-api">07-rest-api</a>.</p>
 <section><h2 style="margin-bottom:14px">What makes it safe to depend on</h2><div id="why"></div></section></main>
 <script src="pt.js"></script><script src="data.js"></script><script src="core.js"></script><script src="ui.js"></script><script>
 const get = f => fetch(`api/v1/${f}.json`).then(r => { if (!r.ok) throw new Error(`The file ${f}.json did not load (${r.status}).`); return r.json(); });

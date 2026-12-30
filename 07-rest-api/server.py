@@ -16,7 +16,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).parent.parent
 SPEC = json.loads((ROOT / "02-dashboards/metrics.json").read_text(encoding="utf-8"))
-con = duckdb.connect(str(ROOT / "01-data-platform/dustmoor.duckdb"), read_only=True)
+con = duckdb.connect(str(ROOT / "01-data-platform/dustmoor.duckdb"), read_only=True,
+                     config={"enable_external_access": "false", "lock_configuration": "true"})  # same lock as the assistant
 INBOX = os.environ.get("DUSTMOOR_INBOX", str(Path(__file__).parent / "inbox.sqlite"))
 
 app = FastAPI(title="Dustmoor Motor Co. API", version="1.0", description="Metrics and deals of a fictional motorcycle maker.")

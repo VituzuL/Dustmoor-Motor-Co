@@ -1,4 +1,4 @@
-"""GitHub Pages cannot run a server. This script saves real answers of the API, so the site can replay them."""
+"""The site has no server. This script saves real answers of the API, so the site can replay them."""
 import json
 import os
 from pathlib import Path
