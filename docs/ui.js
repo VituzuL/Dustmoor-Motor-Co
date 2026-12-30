@@ -37,6 +37,7 @@ async function mount() {
       spec.data[0].values = rows;
       if (!ignition) spec.signals.find(s => s.name === 't').init = '2';
     }
+    spec.description = el.getAttribute('aria-label'); // Vega writes this over the label of the box
     const { view } = await vegaEmbed(el, spec, { actions: false, renderer: 'svg', config: Core.D.specs.config });
     $('svg', el).setAttribute('aria-hidden', true); // the box around it has the label
     views.push(view);
