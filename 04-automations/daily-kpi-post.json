@@ -1,0 +1,116 @@
+{
+  "name": "Dustmoor - Daily KPI post",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "weekdays-08-30",
+      "name": "Weekdays 08:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://warehouse.example.com/v1/gold/marketing-summary",
+        "options": {}
+      },
+      "id": "get-yesterday-and-last-week",
+      "name": "Get yesterday and last week",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Rates come from sums. A missing base prints \"n/a\", never 0%.\nconst { date, day, same_day_last_week: past } = $input.first().json;\nconst rate = (a, b) => (b ? (100 * a / b).toFixed(0) + '%' : 'n/a');\nconst change = (a, b) => (b ? ' (' + (a >= b ? '+' : '') + (100 * (a - b) / b).toFixed(0) + '% vs last week)' : '');\nconst money = n => '$' + Math.round(n).toLocaleString('en-US');\nconst text = [\n  '*Dustmoor KPIs - ' + date + '*',\n  'Leads: ' + day.leads + change(day.leads, past.leads),\n  'Bookings: ' + day.bookings + change(day.bookings, past.bookings),\n  'Show rate: ' + rate(day.meetings_attended, day.meetings_due) + ' of ' + day.meetings_due + ' meetings',\n  'Wins: ' + day.wins + ' - ' + money(day.revenue),\n  'Ad spend: ' + money(day.spend) + change(day.spend, past.spend),\n].join('\\n');\nreturn [{ json: { text } }];"
+      },
+      "id": "write-the-message",
+      "name": "Write the message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#your-test-channel"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {}
+      },
+      "id": "post-to-slack",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Weekdays 08:30": {
+      "main": [
+        [
+          {
+            "node": "Get yesterday and last week",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get yesterday and last week": {
+      "main": [
+        [
+          {
+            "node": "Write the message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the message": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Amsterdam"
+  },
+  "pinData": {}
+}

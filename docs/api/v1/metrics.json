@@ -1,0 +1,166 @@
+{
+ "data": [
+  {
+   "name": "revenue",
+   "label": "Revenue",
+   "what": "Value of deals won, on the closing day.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "wins",
+   "label": "Wins",
+   "what": "Deals won, on the closing day.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "deal",
+   "label": "Average deal",
+   "what": "Revenue divided by wins.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "leads",
+   "label": "Leads",
+   "what": "People who asked for contact, on the day they arrived.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "bookings",
+   "label": "Bookings",
+   "what": "Meetings scheduled, on the day of the booking.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "attended",
+   "label": "Meetings held",
+   "what": "Meetings where the customer showed up, on the meeting day.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "bookrate",
+   "label": "Booking rate",
+   "what": "Bookings divided by leads in the period.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "show",
+   "label": "Show rate",
+   "what": "Meetings held divided by meetings due. Future meetings do not count.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "winrate",
+   "label": "Win rate",
+   "what": "Wins divided by meetings held in the period.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "spend",
+   "label": "Ad spend",
+   "what": "Money paid to ad platforms.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "cpl",
+   "label": "Cost per lead",
+   "what": "Ad spend divided by leads from paid channels only.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "cpb",
+   "label": "Cost per booking",
+   "what": "Ad spend divided by bookings from paid channels only.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "cac",
+   "label": "Cost per win",
+   "what": "Ad spend divided by wins from paid channels only.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "roas",
+   "label": "ROAS",
+   "what": "Revenue from paid channels divided by ad spend.",
+   "splits_by": "channel"
+  },
+  {
+   "name": "repmeet",
+   "label": "Meetings held",
+   "what": "Meetings held by the rep.",
+   "splits_by": "owner"
+  },
+  {
+   "name": "repshow",
+   "label": "Show rate",
+   "what": "Meetings held divided by meetings due.",
+   "splits_by": "owner"
+  },
+  {
+   "name": "repwin",
+   "label": "Win rate",
+   "what": "Meetings of the period that became wins, divided by meetings held. Recent meetings can still close, so the last days look low.",
+   "splits_by": "owner"
+  },
+  {
+   "name": "repwins",
+   "label": "Wins",
+   "what": "Wins from meetings of the period, on the meeting day.",
+   "splits_by": "owner"
+  },
+  {
+   "name": "reprev",
+   "label": "Revenue",
+   "what": "Revenue from meetings of the period, on the meeting day.",
+   "splits_by": "owner"
+  },
+  {
+   "name": "sold",
+   "label": "Motorcycles sold",
+   "what": "Motorcycles in the deals won, on the closing day.",
+   "splits_by": "model"
+  },
+  {
+   "name": "modelrev",
+   "label": "Revenue by model",
+   "what": "Value of deals won for each model, on the closing day.",
+   "splits_by": "model"
+  },
+  {
+   "name": "oee",
+   "label": "OEE",
+   "what": "Share of planned time that produced good units at ideal speed.",
+   "splits_by": "line"
+  },
+  {
+   "name": "avail",
+   "label": "Availability",
+   "what": "Planned time without stops.",
+   "splits_by": "line"
+  },
+  {
+   "name": "perf",
+   "label": "Performance",
+   "what": "Real speed against ideal speed while the line runs.",
+   "splits_by": "line"
+  },
+  {
+   "name": "quality",
+   "label": "Quality",
+   "what": "Units without defects.",
+   "splits_by": "line"
+  },
+  {
+   "name": "bikes",
+   "label": "Motorcycles built",
+   "what": "Good units that left the Assembly line.",
+   "splits_by": "line"
+  },
+  {
+   "name": "down",
+   "label": "Downtime",
+   "what": "Minutes that the lines stopped inside planned time.",
+   "splits_by": "line"
+  }
+ ]
+}

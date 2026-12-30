@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "customTheme": {
+      "name": "Dustmoor-5c146960.json",
+      "type": "RegisteredResources",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      }
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Dustmoor-5c146960.json",
+          "path": "Dustmoor-5c146960.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "overview-f36f1de3.png",
+          "path": "overview-f36f1de3.png",
+          "type": "Image"
+        },
+        {
+          "name": "marketing-894ca81d.png",
+          "path": "marketing-894ca81d.png",
+          "type": "Image"
+        },
+        {
+          "name": "sales-38dbbb49.png",
+          "path": "sales-38dbbb49.png",
+          "type": "Image"
+        },
+        {
+          "name": "factory-24ccc8e0.png",
+          "path": "factory-24ccc8e0.png",
+          "type": "Image"
+        },
+        {
+          "name": "guide-5d30fb3b.png",
+          "path": "guide-5d30fb3b.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "publicCustomVisuals": [
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+  ],
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarizedAndUnderlying",
+    "defaultDrillFilterOtherVisuals": true,
+    "defaultFilterActionIsDataFilter": true,
+    "useEnhancedTooltips": true
+  }
+}

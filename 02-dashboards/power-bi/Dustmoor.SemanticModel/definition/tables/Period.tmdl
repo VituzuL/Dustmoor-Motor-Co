@@ -1,0 +1,29 @@
+table 'Period'
+
+	column 'Period'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: 'Period no'
+
+	column 'Period no'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Period no
+
+	column 'From day'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: From day
+
+	column 'To day'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: To day
+
+	partition 'Period' = m
+		mode: import
+		source = let Rows = Json.Document(Binary.Decompress(Binary.FromText("XZC9DoMgFEZfxTAz8CsyNl07ujTGwaQkmtaaCqbx7QsXKi0Lwz2cD+7XdahdbsOOMMGi5o2KZ487dDXWmRUYhWkdz8DacbLV25g7wgymInuXwbrEeJiqmMkPpiofahGODi1MKhKWIJfBVCYMv1G8wJwkDI/KpsD6iwNg+gfDRvPydCPCGlxVuAlSKIrF/FzGaxtWX5fnFKLrws48FMaIgFvy8HczBBj2IazcirL4uv84FeWN0+NRuWk2nvnKZMN1ZufNumX2OzsT3PqP9x8=", BinaryEncoding.Base64), Compression.Deflate)), Table = Table.TransformColumnTypes(Table.FromRows(Rows, {"Period", "Period no", "From day", "To day"}), {{"Period", type text}, {"Period no", Int64.Type}, {"From day", Int64.Type}, {"To day", Int64.Type}}, "en-US") in Table

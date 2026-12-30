@@ -1,0 +1,8 @@
+{
+  "background": null,
+  "view": {"stroke": null},
+  "font": "Libre Franklin, Trebuchet MS",
+  "text": {"font": "Libre Franklin, Trebuchet MS", "fontSize": 14},
+  "axis": {"labelFont": "Libre Franklin, Trebuchet MS", "labelFontSize": 13, "labelColor": "#c9bda6", "gridColor": "#3d3831", "domainColor": "#7d7362", "tickColor": "#7d7362"},
+  "legend": {"labelFont": "Libre Franklin, Trebuchet MS", "labelFontSize": 13, "labelColor": "#ece3d1"}
+}

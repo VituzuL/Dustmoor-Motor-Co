@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gasket, the Dustmoor data assistant</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%231e1e1c%22 stroke=%22%23d8cbb3%22 stroke-width=%222%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Georgia%22 font-weight=%22bold%22 font-size=%2219%22 fill=%22%23d8cbb3%22 text-anchor=%22middle%22%3ED%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&family=Libre+Franklin:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css">
+</head><body><main class="wrap"><div class="shop"><div id="face"></div><div style="display:grid;gap:20px;min-width:0">
+<div class="intro"><h1>Ask Gasket</h1><p>Gasket is the shop foreman who knows every number. This demo follows rules in your browser, with no AI model behind it. The <a href="https://github.com/VituzuL/Dustmoor-Motor-Co/tree/main/03-ai-assistant">repository</a> has the version that uses Claude and writes its own SQL.</p></div>
+<section class="card" aria-label="Conversation"><div class="chat" id="chat" aria-live="polite"></div>
+<form class="ask" id="form"><input type="text" id="q" aria-label="Your question" placeholder="Ask about sales, marketing or the shop floor" autocomplete="off" maxlength="200"><button class="act">Ask</button></form></section>
+<section><h3 style="margin-bottom:10px">Try one of these</h3><div class="chips" id="chips"></div></section></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/vega@5.33.0"></script><script src="https://cdn.jsdelivr.net/npm/vega-lite@5.23.0"></script><script src="https://cdn.jsdelivr.net/npm/vega-embed@6.29.0"></script><script src="pt.js"></script><script src="data.js"></script><script src="core.js"></script><script src="ui.js"></script><script>
+$('#face').innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="Gasket, an old mechanic drawn as an engine gasket"><g fill="#8d938c" stroke="#22282a" stroke-width="3.5"><circle cx="100" cy="24" r="17"/><circle cx="26" cy="146" r="17"/><circle cx="174" cy="146" r="17"/><circle cx="100" cy="104" r="80"/></g><g fill="#22282a"><circle cx="100" cy="20" r="6"/><circle cx="21" cy="149" r="6"/><circle cx="179" cy="149" r="6"/></g><circle cx="100" cy="104" r="64" fill="#e9c9a0" stroke="#22282a" stroke-width="3"/><path d="M38 88 A64 64 0 0 1 162 88 Q100 66 38 88Z" fill="#7d1a20" stroke="#22282a" stroke-width="3"/><path d="M100 72 L172 80 Q160 92 100 82Z" fill="#5d1217" stroke="#22282a" stroke-width="3"/><g fill="#d9e6e4" stroke="#22282a" stroke-width="4"><circle cx="78" cy="106" r="15"/><circle cx="122" cy="106" r="15"/></g><circle cx="80" cy="107" r="5"/><circle cx="124" cy="107" r="5"/><path d="M100 112 q10 14 -2 16" fill="none" stroke="#22282a" stroke-width="3" stroke-linecap="round"/><path d="M58 142 Q74 122 100 134 Q126 122 142 142 Q122 148 100 142 Q78 148 58 142Z" fill="#e8e6dc" stroke="#22282a" stroke-width="3" stroke-linejoin="round"/></svg>`;
+let memory = {};
+async function send(q) {
+  if (!q.trim()) return;
+  const add = (html, me) => $('#chat').insertAdjacentHTML('beforeend', `<div class="msg${me ? ' me' : ''}">${html}</div>`);
+  add(esc(tr(q)), true);
+  const a = Core.ask(toEnglish(q), memory); memory = a.memory;
+  const f = a.metric && (v => Core.fmt(v, Core.METRICS[a.metric].fmt));
+  const rows = a.list?.map((i, n) => ({ Name: i.name, Order: n, Value: i.value, Previous: null, Text: f(i.value), Before: 'n/a' }));
+  const keep = views; views = []; // earlier answers stay on the page
+  add(`<p>${esc(a.text)}</p>` + (rows ? plot('bars', rows, { height: 44 * rows.length + 10, label: a.text }) : '') + (a.sql ? `<p class="note" style="margin-top:8px">${esc(a.label)}: ${esc(a.what)}</p><details><summary>Show the SQL</summary><pre>${esc(a.sql)}</pre></details>` : ''));
+  await mount(); views = keep.concat(views);
+  if ($('#chat').children.length > 2) $('#chat').lastElementChild.scrollIntoView({ block: 'nearest' });
+}
+$('#form').onsubmit = e => { e.preventDefault(); send($('#q').value); $('#q').value = ''; };
+$('#chips').innerHTML = ['Which model sells the most this year?', 'And in October?', 'What was the show rate in Q3?', 'Which channel brought the most wins last month?', 'Who has the best win rate this year?', 'OEE by line, last 90 days', 'ROAS for email', 'Why did revenue drop?'].map(q => `<button class="pill" data-q="${q}">${q}</button>`).join('');
+$('#chips').onclick = e => e.target.matches('button') && send(e.target.dataset.q);
+send('Which model sells the most this year?');
+</script></body></html>

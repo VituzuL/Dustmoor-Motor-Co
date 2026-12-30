@@ -1,49 +1,23 @@
-.env
-__pycache__/
-.ipynb_checkpoints/
-*.csv
 # Python
+.venv/
 __pycache__/
+.pytest_cache/
 *.py[cod]
-*.so
-.Python
-.env
-venv/
-env/
-ENV/
 
-# Dados grandes (não subir para o GitHub!)
-*.parquet
-*.csv
-data_ml_complete.*
+# Built locally by run_all.py
+*.duckdb
+*.duckdb.wal
+*.sqlite
 
-# Modelos treinados (podem ser grandes)
-*.pkl
-*.joblib
-models/*.pkl
-models/*.joblib
-
-# Configurações sensíveis
+# Secrets
 .env
 *.key
 *.pem
 
-# IDEs
+# Editors, systems and Power BI Desktop
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# OS
+.pbi/
 .DS_Store
 Thumbs.db
-
-# Logs
 *.log
-# Local
-.venv/
-*.duckdb
-*.duckdb.wal
-
-# Local API inbox and demo target
-*.sqlite

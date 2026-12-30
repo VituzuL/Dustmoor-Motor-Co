@@ -1,0 +1,15 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "One square per day, darker when the value is higher. Fields: Date, Value, Text.",
+  "data": {"name": "dataset"},
+  "width": "container", "height": "container",
+  "autosize": {"type": "fit", "contains": "padding", "resize": true},
+  "transform": [{"filter": "isValid(datum.Date) && isValid(datum.Value)"}],
+  "mark": {"type": "rect", "stroke": "#292622", "strokeWidth": 2, "cornerRadius": 2},
+  "encoding": {
+    "x": {"field": "Date", "type": "ordinal", "timeUnit": "yearweek", "axis": {"title": null, "ticks": false, "domain": false, "labelAngle": 0, "labelOverlap": "greedy", "labelSeparation": 24, "format": "%b %Y"}},
+    "y": {"field": "Date", "type": "ordinal", "timeUnit": "day", "axis": {"title": null, "ticks": false, "domain": false, "labelPadding": 8, "format": "%a"}},
+    "color": {"field": "Value", "type": "quantitative", "scale": {"range": ["#26313f", "#3f7fc9", "#d3e6fb"]}, "legend": null},
+    "tooltip": [{"field": "Date", "type": "temporal", "title": "Day", "format": "%b %d, %Y"}, {"field": "Text", "title": "Value"}]
+  }
+}

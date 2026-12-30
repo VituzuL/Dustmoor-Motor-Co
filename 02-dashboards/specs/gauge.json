@@ -1,0 +1,59 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Speedometer for a rate. Fields: Label, Value, Previous, Max, Text, Change, Tone (-1, 0, 1). The needles sweep once, like a dashboard when the key turns.",
+  "width": {"signal": "pbiContainerWidth"},
+  "height": {"signal": "pbiContainerHeight"},
+  "padding": 0,
+  "signals": [
+    {"name": "r", "update": "max(min(width, height) / 2 - 6, 10)"},
+    {"name": "cx", "update": "width / 2"},
+    {"name": "cy", "update": "height / 2"},
+    {"name": "start", "init": "now()"},
+    {"name": "t", "init": "0", "on": [{"events": "timer{40}", "update": "min((now() - start) / 1000, 2)"}]},
+    {"name": "sweep", "update": "t < 0.7 ? sin(t / 0.7 * PI / 2) : t < 1.6 ? pow(1 - (t - 0.7) / 0.9, 2) : 0"},
+    {"name": "arrive", "update": "t < 0.7 ? 0 : t < 1.6 ? 1 - pow(1 - (t - 0.7) / 0.9, 2) : 1"}
+  ],
+  "data": [
+    {"name": "dataset"},
+    {"name": "dial", "source": "dataset", "transform": [
+      {"type": "filter", "expr": "isValid(datum.Value)"},
+      {"type": "formula", "as": "share", "expr": "clamp(datum.Value / datum.Max, 0, 1)"},
+      {"type": "formula", "as": "was", "expr": "isValid(datum.Previous) ? clamp(datum.Previous / datum.Max, 0, 1) : null"}
+    ]},
+    {"name": "ticks", "transform": [
+      {"type": "sequence", "start": 0, "stop": 51, "as": "i"},
+      {"type": "formula", "as": "a", "expr": "(-135 + 270 * datum.i / 50) * PI / 180"},
+      {"type": "formula", "as": "major", "expr": "datum.i % 10 === 0"}
+    ]}
+  ],
+  "marks": [
+    {"type": "arc", "encode": {"update": {"x": {"signal": "cx"}, "y": {"signal": "cy"}, "startAngle": {"value": 0}, "endAngle": {"signal": "2 * PI"}, "outerRadius": {"signal": "r + 4"}, "innerRadius": {"signal": "r - 2"}, "fill": {"value": "#b3a78f"}}}},
+    {"type": "arc", "encode": {"update": {"x": {"signal": "cx"}, "y": {"signal": "cy"}, "startAngle": {"value": 0}, "endAngle": {"signal": "2 * PI"}, "outerRadius": {"signal": "r - 2"}, "innerRadius": {"value": 0}, "fill": {"value": "#141210"}}}},
+    {"type": "rule", "from": {"data": "ticks"}, "encode": {"update": {
+      "x": {"signal": "cx + sin(datum.a) * r * 0.9"}, "y": {"signal": "cy - cos(datum.a) * r * 0.9"},
+      "x2": {"signal": "cx + sin(datum.a) * r * (datum.major ? 0.77 : 0.84)"}, "y2": {"signal": "cy - cos(datum.a) * r * (datum.major ? 0.77 : 0.84)"},
+      "stroke": {"value": "#ece3d1"}, "strokeWidth": {"signal": "datum.major ? 2.5 : 1"}}}},
+    {"type": "text", "from": {"data": "ticks"}, "encode": {"update": {
+      "x": {"signal": "cx + sin(datum.a) * r * 0.62"}, "y": {"signal": "cy - cos(datum.a) * r * 0.62"},
+      "text": {"signal": "datum.major && datum.i > 0 && datum.i < 50 && length(data('dial')) ? format(data('dial')[0].Max * datum.i / 50 * 100, 'd') : ''"},
+      "align": {"value": "center"}, "baseline": {"value": "middle"}, "fill": {"value": "#ece3d1"}, "font": {"value": "Libre Franklin, Trebuchet MS"}, "fontWeight": {"value": 600}, "fontSize": {"signal": "max(r * 0.13, 11)"}}}},
+    {"type": "text", "from": {"data": "dial"}, "encode": {"update": {
+      "x": {"signal": "cx"}, "y": {"signal": "cy + r * 0.58"}, "text": {"field": "Label"}, "align": {"value": "center"}, "baseline": {"value": "middle"},
+      "fill": {"value": "#d8cbb3"}, "font": {"value": "Libre Franklin, Trebuchet MS"}, "fontWeight": {"value": 600}, "fontSize": {"signal": "max(r * 0.135, 12)"}}}},
+    {"type": "text", "from": {"data": "dial"}, "encode": {"update": {
+      "x": {"signal": "cx"}, "y": {"signal": "cy + r * 0.35"}, "text": {"field": "Text"}, "align": {"value": "center"}, "baseline": {"value": "middle"},
+      "fill": {"value": "#ffffff"}, "font": {"value": "Libre Franklin, Trebuchet MS"}, "fontWeight": {"value": 700}, "fontSize": {"signal": "r * 0.25"}}}},
+    {"type": "text", "from": {"data": "dial"}, "encode": {"update": {
+      "x": {"signal": "cx"}, "y": {"signal": "cy + r * 0.77"}, "text": {"field": "Change"}, "align": {"value": "center"}, "baseline": {"value": "middle"},
+      "fill": {"signal": "datum.Tone > 0 ? '#5cc27a' : datum.Tone < 0 ? '#f0776d' : '#f0c04a'"}, "font": {"value": "Libre Franklin, Trebuchet MS"}, "fontWeight": {"value": 600}, "fontSize": {"signal": "max(r * 0.12, 11)"}}}},
+    {"type": "symbol", "from": {"data": "dial"}, "encode": {"update": {
+      "x": {"signal": "cx + sin((-135 + 270 * datum.was) * PI / 180) * r * 0.93"}, "y": {"signal": "cy - cos((-135 + 270 * datum.was) * PI / 180) * r * 0.93"},
+      "shape": {"value": "triangle-down"}, "angle": {"signal": "-135 + 270 * datum.was"}, "size": {"signal": "r * 1.5"}, "fill": {"value": "#d8cbb3"}, "opacity": {"signal": "datum.was === null ? 0 : 1"},
+      "tooltip": {"signal": "{'Period before': format(datum.Previous, '.1%')}"}}}},
+    {"type": "rule", "from": {"data": "dial"}, "encode": {"update": {
+      "x": {"signal": "cx - sin((-135 + 270 * (datum.share * arrive + sweep)) * PI / 180) * r * 0.16"}, "y": {"signal": "cy + cos((-135 + 270 * (datum.share * arrive + sweep)) * PI / 180) * r * 0.16"},
+      "x2": {"signal": "cx + sin((-135 + 270 * (datum.share * arrive + sweep)) * PI / 180) * r * 0.8"}, "y2": {"signal": "cy - cos((-135 + 270 * (datum.share * arrive + sweep)) * PI / 180) * r * 0.8"},
+      "stroke": {"signal": "datum.Tone > 0 ? '#5cc27a' : datum.Tone < 0 ? '#f0776d' : '#f0c04a'"}, "strokeWidth": {"signal": "max(r * 0.035, 2.5)"}, "strokeCap": {"value": "round"}}}},
+    {"type": "symbol", "encode": {"update": {"x": {"signal": "cx"}, "y": {"signal": "cy"}, "size": {"signal": "pow(r * 0.17, 2)"}, "fill": {"value": "#b3a78f"}, "stroke": {"value": "#4d463b"}}}}
+  ]
+}

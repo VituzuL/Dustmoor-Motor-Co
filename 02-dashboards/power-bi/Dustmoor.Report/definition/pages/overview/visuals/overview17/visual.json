@@ -1,0 +1,383 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "overview17",
+  "position": {
+    "x": 1254,
+    "y": 488,
+    "z": 17000,
+    "width": 608,
+    "height": 280,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Marketing"
+                    }
+                  },
+                  "Property": "channel"
+                }
+              },
+              "queryRef": "Marketing.channel",
+              "nativeQueryRef": "channel",
+              "displayName": "Name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Pick rank"
+                }
+              },
+              "queryRef": "Metric.Pick rank",
+              "nativeQueryRef": "Pick rank",
+              "displayName": "Order"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Pick value"
+                }
+              },
+              "queryRef": "Metric.Pick value",
+              "nativeQueryRef": "Pick value",
+              "displayName": "Value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Pick previous"
+                }
+              },
+              "queryRef": "Metric.Pick previous",
+              "nativeQueryRef": "Pick previous",
+              "displayName": "Previous"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Pick text"
+                }
+              },
+              "queryRef": "Metric.Pick text",
+              "nativeQueryRef": "Pick text",
+              "displayName": "Text"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Pick before"
+                }
+              },
+              "queryRef": "Metric.Pick before",
+              "nativeQueryRef": "Pick before",
+              "displayName": "Before"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"description\":\"Ranked bars. The dark tick is the period before. Fields: Name, Order, Value, Previous, Text, Before. In Power BI a click filters the page.\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\",\"resize\":true},\"transform\":[{\"filter\":\"isValid(datum.Name) && isValid(datum.Value)\"},{\"calculate\":\"max(datum.Value, isValid(datum.Previous) ? datum.Previous : 0)\",\"as\":\"edge\"}],\"encoding\":{\"y\":{\"field\":\"Name\",\"type\":\"nominal\",\"sort\":{\"field\":\"Order\",\"op\":\"min\"},\"axis\":{\"title\":null,\"ticks\":false,\"domain\":false,\"labelPadding\":10,\"labelLimit\":150}},\"tooltip\":[{\"field\":\"Name\",\"title\":\"Name\"},{\"field\":\"Text\",\"title\":\"Value\"},{\"field\":\"Before\",\"title\":\"Period before\"}]},\"layer\":[{\"mark\":{\"type\":\"bar\",\"color\":\"#4a8fdc\",\"height\":{\"band\":0.62},\"cornerRadiusEnd\":3,\"cursor\":\"pointer\"},\"encoding\":{\"x\":{\"field\":\"Value\",\"type\":\"quantitative\",\"axis\":null,\"scale\":{\"zero\":true,\"nice\":false,\"range\":[0,{\"expr\":\"width - 76\"}]}},\"opacity\":{\"condition\":{\"test\":\"datum.__selected__ === ''off''\",\"value\":0.3},\"value\":1}}},{\"transform\":[{\"filter\":\"isValid(datum.Previous)\"}],\"mark\":{\"type\":\"tick\",\"color\":\"#ece3d1\",\"thickness\":2,\"height\":{\"band\":0.86}},\"encoding\":{\"x\":{\"field\":\"Previous\",\"type\":\"quantitative\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"dx\":8,\"color\":\"#ece3d1\",\"fontWeight\":600},\"encoding\":{\"x\":{\"field\":\"edge\",\"type\":\"quantitative\"},\"text\":{\"field\":\"Text\"}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"background\":null,\"view\":{\"stroke\":null},\"font\":\"Libre Franklin, Trebuchet MS\",\"text\":{\"font\":\"Libre Franklin, Trebuchet MS\",\"fontSize\":14},\"axis\":{\"labelFont\":\"Libre Franklin, Trebuchet MS\",\"labelFontSize\":13,\"labelColor\":\"#c9bda6\",\"gridColor\":\"#3d3831\",\"domainColor\":\"#7d7362\",\"tickColor\":\"#7d7362\"},\"legend\":{\"labelFont\":\"Libre Franklin, Trebuchet MS\",\"labelFontSize\":13,\"labelColor\":\"#ece3d1\"}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The same metric by channel'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Georgia, serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ece3d1'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Select a bar to filter the page. The light tick is the period before.'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Libre Franklin'', ''Trebuchet MS'', sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#c0b49d'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The same metric by channel'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

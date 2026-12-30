@@ -1,0 +1,383 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "factory19",
+  "position": {
+    "x": 58,
+    "y": 808,
+    "z": 19000,
+    "width": 564,
+    "height": 238,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Step"
+                    }
+                  },
+                  "Property": "Step"
+                }
+              },
+              "queryRef": "Step.Step",
+              "nativeQueryRef": "Step",
+              "displayName": "Step"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Step"
+                    }
+                  },
+                  "Property": "Step no"
+                }
+              },
+              "queryRef": "Step.Step no",
+              "nativeQueryRef": "Step no",
+              "displayName": "Order"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Loss from"
+                }
+              },
+              "queryRef": "Metric.Loss from",
+              "nativeQueryRef": "Loss from",
+              "displayName": "From"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Loss to"
+                }
+              },
+              "queryRef": "Metric.Loss to",
+              "nativeQueryRef": "Loss to",
+              "displayName": "To"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Loss text"
+                }
+              },
+              "queryRef": "Metric.Loss text",
+              "nativeQueryRef": "Loss text",
+              "displayName": "Text"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Step"
+                    }
+                  },
+                  "Property": "Type"
+                }
+              },
+              "queryRef": "Step.Type",
+              "nativeQueryRef": "Type",
+              "displayName": "Type"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"description\":\"From planned time to good motorcycles: each step shows the share of time lost. Fields: Step, Order, From, To, Text, Type (time or loss).\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\",\"resize\":true},\"transform\":[{\"filter\":\"isValid(datum.Step) && isValid(datum.To)\"}],\"encoding\":{\"y\":{\"field\":\"Step\",\"type\":\"nominal\",\"sort\":{\"field\":\"Order\",\"op\":\"min\"},\"axis\":{\"title\":null,\"ticks\":false,\"domain\":false,\"labelPadding\":10,\"labelLimit\":160}}},\"layer\":[{\"mark\":{\"type\":\"bar\",\"height\":{\"band\":0.62},\"cornerRadius\":2},\"encoding\":{\"x\":{\"field\":\"From\",\"type\":\"quantitative\",\"axis\":null,\"scale\":{\"domain\":[0,1.15]}},\"x2\":{\"field\":\"To\"},\"color\":{\"condition\":[{\"test\":\"datum.Type === ''loss''\",\"value\":\"#e5675d\"},{\"test\":\"datum.Type === ''good''\",\"value\":\"#4fb36c\"}],\"value\":\"#4a8fdc\"},\"tooltip\":[{\"field\":\"Step\"},{\"field\":\"Text\",\"title\":\"Share of planned time\"}]}},{\"transform\":[{\"calculate\":\"max(datum.From, datum.To)\",\"as\":\"edge\"}],\"mark\":{\"type\":\"text\",\"align\":\"left\",\"dx\":8,\"color\":\"#ece3d1\",\"fontWeight\":600},\"encoding\":{\"x\":{\"field\":\"edge\",\"type\":\"quantitative\"},\"text\":{\"field\":\"Text\"}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"background\":null,\"view\":{\"stroke\":null},\"font\":\"Libre Franklin, Trebuchet MS\",\"text\":{\"font\":\"Libre Franklin, Trebuchet MS\",\"fontSize\":14},\"axis\":{\"labelFont\":\"Libre Franklin, Trebuchet MS\",\"labelFontSize\":13,\"labelColor\":\"#c9bda6\",\"gridColor\":\"#3d3831\",\"domainColor\":\"#7d7362\",\"tickColor\":\"#7d7362\"},\"legend\":{\"labelFont\":\"Libre Franklin, Trebuchet MS\",\"labelFontSize\":13,\"labelColor\":\"#ece3d1\"}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Where planned time goes'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Georgia, serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ece3d1'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Red: time lost. Green: what remains, the OEE.'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Libre Franklin'', ''Trebuchet MS'', sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#c0b49d'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Where planned time goes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+ "data": [
+  {
+   "deal_id": "D006219",
+   "updated_at": "2026-12-01T12:00:00",
+   "stage": "won",
+   "model": "Nightjar",
+   "units": 1,
+   "amount": 14859.81
+  },
+  {
+   "deal_id": "D006249",
+   "updated_at": "2026-12-01T12:00:00",
+   "stage": "won",
+   "model": "Coalrunner",
+   "units": 5,
+   "amount": 87864.63
+  },
+  {
+   "deal_id": "D006333",
+   "updated_at": "2026-12-01T12:00:00",
+   "stage": "won",
+   "model": "Nightjar",
+   "units": 1,
+   "amount": 14756.96
+  },
+  {
+   "deal_id": "D006102",
+   "updated_at": "2026-12-01T13:00:00",
+   "stage": "lost",
+   "model": "Coalrunner",
+   "units": 2,
+   "amount": 36701.86
+  },
+  {
+   "deal_id": "D006195",
+   "updated_at": "2026-12-01T14:00:00",
+   "stage": "lost",
+   "model": "Nightjar",
+   "units": 2,
+   "amount": 29534.95
+  }
+ ],
+ "next_cursor": "WyIyMDI2LTEyLTAxVDE0OjAwOjAwIiwgIkQwMDYxOTUiXQ=="
+}

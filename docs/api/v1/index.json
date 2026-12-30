@@ -1,0 +1,74 @@
+[
+ {
+  "title": "How fresh is the data?",
+  "file": "health",
+  "path": "/v1/health",
+  "key": false,
+  "status": 200,
+  "page": 1
+ },
+ {
+  "title": "Which metrics exist?",
+  "file": "metrics",
+  "path": "/v1/metrics",
+  "key": true,
+  "status": 200,
+  "page": 1
+ },
+ {
+  "title": "Motorcycles sold by model in 2026",
+  "file": "sold-by-model",
+  "path": "/v1/metrics/sold?start=2026-01-01&end=2026-12-31&group_by=split",
+  "key": true,
+  "status": 200,
+  "page": 1
+ },
+ {
+  "title": "OEE by month in 2026",
+  "file": "oee-by-month",
+  "path": "/v1/metrics/oee?start=2026-01-01&end=2026-12-31&group_by=month",
+  "key": true,
+  "status": 200,
+  "page": 1
+ },
+ {
+  "title": "Latest closed deals",
+  "file": "deals",
+  "path": "/v1/deals?updated_since=2026-12-01T00:00:00&limit=5",
+  "key": true,
+  "status": 200,
+  "page": 1
+ },
+ {
+  "title": "Latest closed deals",
+  "file": "deals-2",
+  "path": "/v1/deals?updated_since=2026-12-01T00:00:00&limit=5&cursor=WyIyMDI2LTEyLTAxVDExOjAwOjAwIiwgIkQwMDYxODAiXQ==",
+  "key": true,
+  "status": 200,
+  "page": 2
+ },
+ {
+  "title": "Latest closed deals",
+  "file": "deals-3",
+  "path": "/v1/deals?updated_since=2026-12-01T00:00:00&limit=5&cursor=WyIyMDI2LTEyLTAxVDE0OjAwOjAwIiwgIkQwMDYxOTUiXQ==",
+  "key": true,
+  "status": 200,
+  "page": 3
+ },
+ {
+  "title": "A call without a key",
+  "file": "no-key",
+  "path": "/v1/metrics",
+  "key": false,
+  "status": 401,
+  "page": 1
+ },
+ {
+  "title": "A metric that does not exist",
+  "file": "not-found",
+  "path": "/v1/metrics/horsepower?start=2026-01-01&end=2026-12-31",
+  "key": true,
+  "status": 404,
+  "page": 1
+ }
+]

@@ -1,0 +1,160 @@
+{
+  "name": "Dustmoor - Data health alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/15 * * * *"
+            }
+          ]
+        }
+      },
+      "id": "every-15-minutes",
+      "name": "Every 15 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://warehouse.example.com/v1/checks/latest",
+        "options": {}
+      },
+      "id": "get-check-results",
+      "name": "Get check results",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Alert when a check breaks or recovers, not every 15 minutes while it stays broken.\nconst memory = $getWorkflowStaticData('global');\nconst before = new Set(memory.failing ?? []);\nconst checks = $input.first().json.checks;\nif (!Array.isArray(checks) || checks.length === 0) throw new Error('No check results: the monitor itself is broken.');\nconst failing = checks.filter(c => !c.ok);\nconst now = new Set(failing.map(c => c.name));\nconst broke = failing.filter(c => !before.has(c.name));\nconst recovered = [...before].filter(name => !now.has(name));\nmemory.failing = [...now];\nconst lines = [\n  ...broke.map(c => (c.severity === 'critical' ? ':red_circle: ' : ':large_yellow_circle: ') + c.name + ' - ' + c.bad_rows + ' bad rows (' + c.layer + ')'),\n  ...recovered.map(name => ':large_green_circle: Recovered: ' + name),\n];\nreturn [{ json: { changed: lines.length > 0, text: lines.join('\\n') } }];"
+      },
+      "id": "keep-only-what-changed",
+      "name": "Keep only what changed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.changed }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "did-anything-change-",
+      "name": "Did anything change?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#your-test-channel"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {}
+      },
+      "id": "post-to-slack",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        980,
+        -60
+      ]
+    }
+  ],
+  "connections": {
+    "Every 15 minutes": {
+      "main": [
+        [
+          {
+            "node": "Get check results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get check results": {
+      "main": [
+        [
+          {
+            "node": "Keep only what changed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep only what changed": {
+      "main": [
+        [
+          {
+            "node": "Did anything change?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Did anything change?": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Amsterdam"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,428 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "sales14",
+  "position": {
+    "x": 58,
+    "y": 488,
+    "z": 14000,
+    "width": 1144,
+    "height": 280,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Date.Date",
+              "nativeQueryRef": "Date",
+              "displayName": "Day"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Point date"
+                }
+              },
+              "queryRef": "Metric.Point date",
+              "nativeQueryRef": "Point date",
+              "displayName": "Date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Point period"
+                }
+              },
+              "queryRef": "Metric.Point period",
+              "nativeQueryRef": "Point period",
+              "displayName": "Period"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Point value"
+                }
+              },
+              "queryRef": "Metric.Point value",
+              "nativeQueryRef": "Point value",
+              "displayName": "Value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Point previous"
+                }
+              },
+              "queryRef": "Metric.Point previous",
+              "nativeQueryRef": "Point previous",
+              "displayName": "Previous"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Point text"
+                }
+              },
+              "queryRef": "Metric.Point text",
+              "nativeQueryRef": "Point text",
+              "displayName": "Text"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Point before"
+                }
+              },
+              "queryRef": "Metric.Point before",
+              "nativeQueryRef": "Point before",
+              "displayName": "Before"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Point kind"
+                }
+              },
+              "queryRef": "Metric.Point kind",
+              "nativeQueryRef": "Point kind",
+              "displayName": "Kind"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Point mark"
+                }
+              },
+              "queryRef": "Metric.Point mark",
+              "nativeQueryRef": "Point mark",
+              "displayName": "Mark"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"description\":\"A metric over time. Fields: Date, Period, Value, Previous, Text, Before, Kind (money, pct, x, int, min), Mark (text of an event, or null).\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\",\"resize\":true},\"transform\":[{\"filter\":\"isValid(datum.Date)\"}],\"encoding\":{\"x\":{\"field\":\"Date\",\"type\":\"temporal\",\"axis\":{\"title\":null,\"grid\":false,\"tickCount\":7,\"labelOverlap\":true,\"format\":{\"year\":\"%Y\",\"quarter\":\"%b\",\"month\":\"%b\",\"week\":\"%b %d\",\"date\":\"%b %d\",\"day\":\"%b %d\"}}}},\"layer\":[{\"mark\":{\"type\":\"area\",\"color\":\"#4a8fdc\",\"opacity\":0.16},\"encoding\":{\"y\":{\"field\":\"Value\",\"type\":\"quantitative\",\"scale\":{\"zero\":true},\"axis\":{\"title\":null,\"tickCount\":5,\"labelExpr\":\"(length(data(''dataset'')) ? data(''dataset'')[0].Kind : '''') === ''pct'' ? format(datum.value, ''.0%'') : (length(data(''dataset'')) ? data(''dataset'')[0].Kind : '''') === ''money'' ? (datum.value >= 1e6 ? format(datum.value / 1e6, ''$,.1f'') + ''M'' : datum.value >= 1e4 ? format(datum.value / 1e3, ''$,.0f'') + ''K'' : format(datum.value, ''$,.0f'')) : (length(data(''dataset'')) ? data(''dataset'')[0].Kind : '''') === ''x'' ? format(datum.value, ''.1f'') + ''x'' : format(datum.value, '',.0f'')\"}}}},{\"mark\":{\"type\":\"line\",\"color\":\"#a89c86\",\"strokeWidth\":1.5,\"strokeDash\":[5,4]},\"encoding\":{\"y\":{\"field\":\"Previous\",\"type\":\"quantitative\"}}},{\"mark\":{\"type\":\"line\",\"color\":\"#4a8fdc\",\"strokeWidth\":2.5},\"encoding\":{\"y\":{\"field\":\"Value\",\"type\":\"quantitative\"}}},{\"transform\":[{\"filter\":\"isValid(datum.Mark)\"}],\"mark\":{\"type\":\"rule\",\"color\":\"#ece3d1\",\"strokeWidth\":1.5}},{\"transform\":[{\"filter\":\"isValid(datum.Mark)\"}],\"mark\":{\"type\":\"text\",\"align\":\"left\",\"dx\":6,\"y\":8,\"color\":\"#ece3d1\",\"fontWeight\":600},\"encoding\":{\"text\":{\"field\":\"Mark\"}}},{\"params\":[{\"name\":\"hover\",\"select\":{\"type\":\"point\",\"on\":\"pointerover\",\"nearest\":true,\"fields\":[\"Date\"],\"clear\":\"pointerout\"}}],\"mark\":{\"type\":\"point\",\"filled\":true,\"size\":90,\"color\":\"#4a8fdc\",\"stroke\":\"#292622\",\"strokeWidth\":2},\"encoding\":{\"y\":{\"field\":\"Value\",\"type\":\"quantitative\"},\"opacity\":{\"condition\":{\"param\":\"hover\",\"empty\":false,\"value\":1},\"value\":0.001},\"tooltip\":[{\"field\":\"Period\",\"title\":\"Period\"},{\"field\":\"Text\",\"title\":\"Value\"},{\"field\":\"Before\",\"title\":\"Period before\"}]}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"background\":null,\"view\":{\"stroke\":null},\"font\":\"Libre Franklin, Trebuchet MS\",\"text\":{\"font\":\"Libre Franklin, Trebuchet MS\",\"fontSize\":14},\"axis\":{\"labelFont\":\"Libre Franklin, Trebuchet MS\",\"labelFontSize\":13,\"labelColor\":\"#c9bda6\",\"gridColor\":\"#3d3831\",\"domainColor\":\"#7d7362\",\"tickColor\":\"#7d7362\"},\"legend\":{\"labelFont\":\"Libre Franklin, Trebuchet MS\",\"labelFontSize\":13,\"labelColor\":\"#ece3d1\"}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The metric over time'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Georgia, serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ece3d1'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Solid line: this period. Dashed line: the period before. Recent meetings can still close.'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Libre Franklin'', ''Trebuchet MS'', sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#c0b49d'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The metric over time'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

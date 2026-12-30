@@ -1,0 +1,371 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "sales12",
+  "position": {
+    "x": 294,
+    "y": 218,
+    "z": 12000,
+    "width": 236,
+    "height": 230,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Label"
+                }
+              },
+              "queryRef": "Metric.Label",
+              "nativeQueryRef": "Label",
+              "displayName": "Label"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Value"
+                }
+              },
+              "queryRef": "Metric.Value",
+              "nativeQueryRef": "Value",
+              "displayName": "Value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Previous"
+                }
+              },
+              "queryRef": "Metric.Previous",
+              "nativeQueryRef": "Previous",
+              "displayName": "Previous"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Top of scale"
+                }
+              },
+              "queryRef": "Metric.Top of scale",
+              "nativeQueryRef": "Top of scale",
+              "displayName": "Max"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Text"
+                }
+              },
+              "queryRef": "Metric.Text",
+              "nativeQueryRef": "Text",
+              "displayName": "Text"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Change"
+                }
+              },
+              "queryRef": "Metric.Change",
+              "nativeQueryRef": "Change",
+              "displayName": "Change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Tone"
+                }
+              },
+              "queryRef": "Metric.Tone",
+              "nativeQueryRef": "Tone",
+              "displayName": "Tone"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"description\":\"Speedometer for a rate. Fields: Label, Value, Previous, Max, Text, Change, Tone (-1, 0, 1). The needles sweep once, like a dashboard when the key turns.\",\"width\":{\"signal\":\"pbiContainerWidth\"},\"height\":{\"signal\":\"pbiContainerHeight\"},\"padding\":0,\"signals\":[{\"name\":\"r\",\"update\":\"max(min(width, height) / 2 - 6, 10)\"},{\"name\":\"cx\",\"update\":\"width / 2\"},{\"name\":\"cy\",\"update\":\"height / 2\"},{\"name\":\"start\",\"init\":\"now()\"},{\"name\":\"t\",\"init\":\"0\",\"on\":[{\"events\":\"timer{40}\",\"update\":\"min((now() - start) / 1000, 2)\"}]},{\"name\":\"sweep\",\"update\":\"t < 0.7 ? sin(t / 0.7 * PI / 2) : t < 1.6 ? pow(1 - (t - 0.7) / 0.9, 2) : 0\"},{\"name\":\"arrive\",\"update\":\"t < 0.7 ? 0 : t < 1.6 ? 1 - pow(1 - (t - 0.7) / 0.9, 2) : 1\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"dial\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.Value)\"},{\"type\":\"formula\",\"as\":\"share\",\"expr\":\"clamp(datum.Value / datum.Max, 0, 1)\"},{\"type\":\"formula\",\"as\":\"was\",\"expr\":\"isValid(datum.Previous) ? clamp(datum.Previous / datum.Max, 0, 1) : null\"}]},{\"name\":\"ticks\",\"transform\":[{\"type\":\"sequence\",\"start\":0,\"stop\":51,\"as\":\"i\"},{\"type\":\"formula\",\"as\":\"a\",\"expr\":\"(-135 + 270 * datum.i / 50) * PI / 180\"},{\"type\":\"formula\",\"as\":\"major\",\"expr\":\"datum.i % 10 === 0\"}]}],\"marks\":[{\"type\":\"arc\",\"encode\":{\"update\":{\"x\":{\"signal\":\"cx\"},\"y\":{\"signal\":\"cy\"},\"startAngle\":{\"value\":0},\"endAngle\":{\"signal\":\"2 * PI\"},\"outerRadius\":{\"signal\":\"r + 4\"},\"innerRadius\":{\"signal\":\"r - 2\"},\"fill\":{\"value\":\"#b3a78f\"}}}},{\"type\":\"arc\",\"encode\":{\"update\":{\"x\":{\"signal\":\"cx\"},\"y\":{\"signal\":\"cy\"},\"startAngle\":{\"value\":0},\"endAngle\":{\"signal\":\"2 * PI\"},\"outerRadius\":{\"signal\":\"r - 2\"},\"innerRadius\":{\"value\":0},\"fill\":{\"value\":\"#141210\"}}}},{\"type\":\"rule\",\"from\":{\"data\":\"ticks\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"cx + sin(datum.a) * r * 0.9\"},\"y\":{\"signal\":\"cy - cos(datum.a) * r * 0.9\"},\"x2\":{\"signal\":\"cx + sin(datum.a) * r * (datum.major ? 0.77 : 0.84)\"},\"y2\":{\"signal\":\"cy - cos(datum.a) * r * (datum.major ? 0.77 : 0.84)\"},\"stroke\":{\"value\":\"#ece3d1\"},\"strokeWidth\":{\"signal\":\"datum.major ? 2.5 : 1\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"ticks\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"cx + sin(datum.a) * r * 0.62\"},\"y\":{\"signal\":\"cy - cos(datum.a) * r * 0.62\"},\"text\":{\"signal\":\"datum.major && datum.i > 0 && datum.i < 50 && length(data(''dial'')) ? format(data(''dial'')[0].Max * datum.i / 50 * 100, ''d'') : ''''\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"value\":\"#ece3d1\"},\"font\":{\"value\":\"Libre Franklin, Trebuchet MS\"},\"fontWeight\":{\"value\":600},\"fontSize\":{\"signal\":\"max(r * 0.13, 11)\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"dial\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"cx\"},\"y\":{\"signal\":\"cy + r * 0.58\"},\"text\":{\"field\":\"Label\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"value\":\"#d8cbb3\"},\"font\":{\"value\":\"Libre Franklin, Trebuchet MS\"},\"fontWeight\":{\"value\":600},\"fontSize\":{\"signal\":\"max(r * 0.135, 12)\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"dial\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"cx\"},\"y\":{\"signal\":\"cy + r * 0.35\"},\"text\":{\"field\":\"Text\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"value\":\"#ffffff\"},\"font\":{\"value\":\"Libre Franklin, Trebuchet MS\"},\"fontWeight\":{\"value\":700},\"fontSize\":{\"signal\":\"r * 0.25\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"dial\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"cx\"},\"y\":{\"signal\":\"cy + r * 0.77\"},\"text\":{\"field\":\"Change\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"signal\":\"datum.Tone > 0 ? ''#5cc27a'' : datum.Tone < 0 ? ''#f0776d'' : ''#f0c04a''\"},\"font\":{\"value\":\"Libre Franklin, Trebuchet MS\"},\"fontWeight\":{\"value\":600},\"fontSize\":{\"signal\":\"max(r * 0.12, 11)\"}}}},{\"type\":\"symbol\",\"from\":{\"data\":\"dial\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"cx + sin((-135 + 270 * datum.was) * PI / 180) * r * 0.93\"},\"y\":{\"signal\":\"cy - cos((-135 + 270 * datum.was) * PI / 180) * r * 0.93\"},\"shape\":{\"value\":\"triangle-down\"},\"angle\":{\"signal\":\"-135 + 270 * datum.was\"},\"size\":{\"signal\":\"r * 1.5\"},\"fill\":{\"value\":\"#d8cbb3\"},\"opacity\":{\"signal\":\"datum.was === null ? 0 : 1\"},\"tooltip\":{\"signal\":\"{''Period before'': format(datum.Previous, ''.1%'')}\"}}}},{\"type\":\"rule\",\"from\":{\"data\":\"dial\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"cx - sin((-135 + 270 * (datum.share * arrive + sweep)) * PI / 180) * r * 0.16\"},\"y\":{\"signal\":\"cy + cos((-135 + 270 * (datum.share * arrive + sweep)) * PI / 180) * r * 0.16\"},\"x2\":{\"signal\":\"cx + sin((-135 + 270 * (datum.share * arrive + sweep)) * PI / 180) * r * 0.8\"},\"y2\":{\"signal\":\"cy - cos((-135 + 270 * (datum.share * arrive + sweep)) * PI / 180) * r * 0.8\"},\"stroke\":{\"signal\":\"datum.Tone > 0 ? ''#5cc27a'' : datum.Tone < 0 ? ''#f0776d'' : ''#f0c04a''\"},\"strokeWidth\":{\"signal\":\"max(r * 0.035, 2.5)\"},\"strokeCap\":{\"value\":\"round\"}}}},{\"type\":\"symbol\",\"encode\":{\"update\":{\"x\":{\"signal\":\"cx\"},\"y\":{\"signal\":\"cy\"},\"size\":{\"signal\":\"pow(r * 0.17, 2)\"},\"fill\":{\"value\":\"#b3a78f\"},\"stroke\":{\"value\":\"#4d463b\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"background\":null,\"view\":{\"stroke\":null},\"font\":\"Libre Franklin, Trebuchet MS\",\"text\":{\"font\":\"Libre Franklin, Trebuchet MS\",\"fontSize\":14},\"axis\":{\"labelFont\":\"Libre Franklin, Trebuchet MS\",\"labelFontSize\":13,\"labelColor\":\"#c9bda6\",\"gridColor\":\"#3d3831\",\"domainColor\":\"#7d7362\",\"tickColor\":\"#7d7362\"},\"legend\":{\"labelFont\":\"Libre Franklin, Trebuchet MS\",\"labelFontSize\":13,\"labelColor\":\"#ece3d1\"}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Win rate. Meetings of the period that became wins, divided by meetings held. Recent meetings can still close, so the last days look low.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f8781376d66292f1782f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Metric"
+              }
+            },
+            "Property": "Key"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "x",
+              "Entity": "Metric",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "x"
+                          }
+                        },
+                        "Property": "Key"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'repwin'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

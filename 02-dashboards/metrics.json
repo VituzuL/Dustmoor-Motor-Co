@@ -1,0 +1,37 @@
+{
+ "sources": {
+  "marketing": {"table":"gold.marketing_daily","dim":"channel","cols":["spend","clicks","leads","bookings","meetings_due","meetings_attended","wins","revenue"]},
+  "reps": {"table":"gold.sales_rep_daily","dim":"owner","cols":["meetings_due","meetings_attended","wins","revenue"]},
+  "factory": {"table":"gold.factory_daily","dim":"line","cols":["planned_minutes","downtime_minutes","ideal_minutes","total_units","good_units","good_ideal_minutes"]},
+  "models": {"table":"gold.model_daily","dim":"model","cols":["units","wins","revenue"]}
+ },
+ "metrics": {
+  "revenue": {"label":"Revenue","src":"marketing","num":"revenue","den":null,"fmt":"money","up":1,"what":"Value of deals won, on the closing day."},
+  "wins": {"label":"Wins","src":"marketing","num":"wins","den":null,"fmt":"int","up":1,"what":"Deals won, on the closing day."},
+  "deal": {"label":"Average deal","src":"marketing","num":"revenue","den":"wins","fmt":"money","up":1,"what":"Revenue divided by wins."},
+  "leads": {"label":"Leads","src":"marketing","num":"leads","den":null,"fmt":"int","up":1,"what":"People who asked for contact, on the day they arrived."},
+  "bookings": {"label":"Bookings","src":"marketing","num":"bookings","den":null,"fmt":"int","up":1,"what":"Meetings scheduled, on the day of the booking."},
+  "attended": {"label":"Meetings held","src":"marketing","num":"meetings_attended","den":null,"fmt":"int","up":1,"what":"Meetings where the customer showed up, on the meeting day."},
+  "bookrate": {"label":"Booking rate","src":"marketing","num":"bookings","den":"leads","fmt":"pct","up":1,"what":"Bookings divided by leads in the period."},
+  "show": {"label":"Show rate","src":"marketing","num":"meetings_attended","den":"meetings_due","fmt":"pct","up":1,"what":"Meetings held divided by meetings due. Future meetings do not count."},
+  "winrate": {"label":"Win rate","src":"marketing","num":"wins","den":"meetings_attended","fmt":"pct","up":1,"what":"Wins divided by meetings held in the period."},
+  "spend": {"label":"Ad spend","src":"marketing","num":"spend","den":null,"fmt":"money","up":-1,"what":"Money paid to ad platforms."},
+  "cpl": {"label":"Cost per lead","src":"marketing","num":"spend","den":"leads","fmt":"money","up":-1,"what":"Ad spend divided by leads from paid channels only.","only":["Paid Social","Paid Search"]},
+  "cpb": {"label":"Cost per booking","src":"marketing","num":"spend","den":"bookings","fmt":"money","up":-1,"what":"Ad spend divided by bookings from paid channels only.","only":["Paid Social","Paid Search"]},
+  "cac": {"label":"Cost per win","src":"marketing","num":"spend","den":"wins","fmt":"money","up":-1,"what":"Ad spend divided by wins from paid channels only.","only":["Paid Social","Paid Search"]},
+  "roas": {"label":"ROAS","src":"marketing","num":"revenue","den":"spend","fmt":"x","up":1,"what":"Revenue from paid channels divided by ad spend.","only":["Paid Social","Paid Search"]},
+  "repmeet": {"label":"Meetings held","src":"reps","num":"meetings_attended","den":null,"fmt":"int","up":1,"what":"Meetings held by the rep."},
+  "repshow": {"label":"Show rate","src":"reps","num":"meetings_attended","den":"meetings_due","fmt":"pct","up":1,"what":"Meetings held divided by meetings due."},
+  "repwin": {"label":"Win rate","src":"reps","num":"wins","den":"meetings_attended","fmt":"pct","up":1,"what":"Meetings of the period that became wins, divided by meetings held. Recent meetings can still close, so the last days look low."},
+  "repwins": {"label":"Wins","src":"reps","num":"wins","den":null,"fmt":"int","up":1,"what":"Wins from meetings of the period, on the meeting day."},
+  "reprev": {"label":"Revenue","src":"reps","num":"revenue","den":null,"fmt":"money","up":1,"what":"Revenue from meetings of the period, on the meeting day."},
+  "sold": {"label":"Motorcycles sold","src":"models","num":"units","den":null,"fmt":"int","up":1,"what":"Motorcycles in the deals won, on the closing day."},
+  "modelrev": {"label":"Revenue by model","src":"models","num":"revenue","den":null,"fmt":"money","up":1,"what":"Value of deals won for each model, on the closing day."},
+  "oee": {"label":"OEE","src":"factory","num":"good_ideal_minutes","den":"planned_minutes","fmt":"pct","up":1,"what":"Share of planned time that produced good units at ideal speed."},
+  "avail": {"label":"Availability","src":"factory","num":"planned_minutes - downtime_minutes","den":"planned_minutes","fmt":"pct","up":1,"what":"Planned time without stops."},
+  "perf": {"label":"Performance","src":"factory","num":"ideal_minutes","den":"planned_minutes - downtime_minutes","fmt":"pct","up":1,"what":"Real speed against ideal speed while the line runs."},
+  "quality": {"label":"Quality","src":"factory","num":"good_units","den":"total_units","fmt":"pct","up":1,"what":"Units without defects."},
+  "bikes": {"label":"Motorcycles built","src":"factory","num":"good_units","den":null,"fmt":"int","up":1,"what":"Good units that left the Assembly line.","only":["Assembly"]},
+  "down": {"label":"Downtime","src":"factory","num":"downtime_minutes","den":null,"fmt":"min","up":-1,"what":"Minutes that the lines stopped inside planned time."}
+ }
+}

@@ -1,0 +1,22 @@
+table 'Pick'
+
+	column 'Pick key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Pick key
+
+	column 'Metric'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Metric
+
+	column 'Pick no'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Pick no
+
+	partition 'Pick' = m
+		mode: import
+		source = let Rows = Json.Document(Binary.Decompress(Binary.FromText("ZZBPU4MwEMW/SiZnDgX7R49Ye6tTbQ8eGA4BVpsREgxpGb+9b0OqzHja5f2WzXtbFNLRlcyFZCKPt25RJoUctRkgvoWSstKSaljaT/WOtcraT20+WH78bZdMhrMdoZ5QhFMeazdx7fTFmyO4D/M9mQZy3ojYPrBc9y3ErR286MkJ9gA7iwlVcxStgAa3tarnFO+CZEycVez3eMhPkEIMR31H5KE+o3AKcaaWX1pG/D9OuooorJ7FSdd/YHbCTVRx8Pmx05DeEp/ksNvJJAv21VVpTp5zVZVutf8GCwGQ5x3oBcW6Tpka/2Yhx9dFTYPy9dZlIUFjRzb5hOJ1x/PrsvwB", BinaryEncoding.Base64), Compression.Deflate)), Table = Table.TransformColumnTypes(Table.FromRows(Rows, {"Pick key", "Metric", "Pick no"}), {{"Pick key", type text}, {"Metric", type text}, {"Pick no", Int64.Type}}, "en-US") in Table

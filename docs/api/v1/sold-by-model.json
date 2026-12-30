@@ -1,0 +1,21 @@
+{
+ "metric": "sold",
+ "label": "Motorcycles sold",
+ "start": "2026-01-01",
+ "end": "2026-12-31",
+ "group_by": "split",
+ "data": [
+  {
+   "key": "Coalrunner",
+   "value": 1213.0
+  },
+  {
+   "key": "Long Mile",
+   "value": 474.0
+  },
+  {
+   "key": "Nightjar",
+   "value": 972.0
+  }
+ ]
+}

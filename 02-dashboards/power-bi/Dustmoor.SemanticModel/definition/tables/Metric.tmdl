@@ -1,0 +1,709 @@
+table 'Metric'
+
+	measure 'base revenue' = ```
+			SUM('Marketing'[revenue])
+			```
+		formatString: \$#,0
+		displayFolder: Definitions
+
+	measure 'base wins' = ```
+			SUM('Marketing'[wins])
+			```
+		formatString: #,0
+		displayFolder: Definitions
+
+	measure 'base deal' = ```
+			DIVIDE(SUM('Marketing'[revenue]), SUM('Marketing'[wins]))
+			```
+		formatString: \$#,0
+		displayFolder: Definitions
+
+	measure 'base leads' = ```
+			SUM('Marketing'[leads])
+			```
+		formatString: #,0
+		displayFolder: Definitions
+
+	measure 'base bookings' = ```
+			SUM('Marketing'[bookings])
+			```
+		formatString: #,0
+		displayFolder: Definitions
+
+	measure 'base attended' = ```
+			SUM('Marketing'[meetings_attended])
+			```
+		formatString: #,0
+		displayFolder: Definitions
+
+	measure 'base bookrate' = ```
+			DIVIDE(SUM('Marketing'[bookings]), SUM('Marketing'[leads]))
+			```
+		formatString: 0.0%
+		displayFolder: Definitions
+
+	measure 'base show' = ```
+			DIVIDE(SUM('Marketing'[meetings_attended]), SUM('Marketing'[meetings_due]))
+			```
+		formatString: 0.0%
+		displayFolder: Definitions
+
+	measure 'base winrate' = ```
+			DIVIDE(SUM('Marketing'[wins]), SUM('Marketing'[meetings_attended]))
+			```
+		formatString: 0.0%
+		displayFolder: Definitions
+
+	measure 'base spend' = ```
+			SUM('Marketing'[spend])
+			```
+		formatString: \$#,0
+		displayFolder: Definitions
+
+	measure 'base cpl' = ```
+			CALCULATE(DIVIDE(SUM('Marketing'[spend]), SUM('Marketing'[leads])), KEEPFILTERS('Marketing'[channel] IN {"Paid Social", "Paid Search"}))
+			```
+		formatString: \$#,0
+		displayFolder: Definitions
+
+	measure 'base cpb' = ```
+			CALCULATE(DIVIDE(SUM('Marketing'[spend]), SUM('Marketing'[bookings])), KEEPFILTERS('Marketing'[channel] IN {"Paid Social", "Paid Search"}))
+			```
+		formatString: \$#,0
+		displayFolder: Definitions
+
+	measure 'base cac' = ```
+			CALCULATE(DIVIDE(SUM('Marketing'[spend]), SUM('Marketing'[wins])), KEEPFILTERS('Marketing'[channel] IN {"Paid Social", "Paid Search"}))
+			```
+		formatString: \$#,0
+		displayFolder: Definitions
+
+	measure 'base roas' = ```
+			CALCULATE(DIVIDE(SUM('Marketing'[revenue]), SUM('Marketing'[spend])), KEEPFILTERS('Marketing'[channel] IN {"Paid Social", "Paid Search"}))
+			```
+		formatString: 0.0"x"
+		displayFolder: Definitions
+
+	measure 'base repmeet' = ```
+			SUM('Reps'[meetings_attended])
+			```
+		formatString: #,0
+		displayFolder: Definitions
+
+	measure 'base repshow' = ```
+			DIVIDE(SUM('Reps'[meetings_attended]), SUM('Reps'[meetings_due]))
+			```
+		formatString: 0.0%
+		displayFolder: Definitions
+
+	measure 'base repwin' = ```
+			DIVIDE(SUM('Reps'[wins]), SUM('Reps'[meetings_attended]))
+			```
+		formatString: 0.0%
+		displayFolder: Definitions
+
+	measure 'base repwins' = ```
+			SUM('Reps'[wins])
+			```
+		formatString: #,0
+		displayFolder: Definitions
+
+	measure 'base reprev' = ```
+			SUM('Reps'[revenue])
+			```
+		formatString: \$#,0
+		displayFolder: Definitions
+
+	measure 'base sold' = ```
+			SUM('Models'[units])
+			```
+		formatString: #,0
+		displayFolder: Definitions
+
+	measure 'base modelrev' = ```
+			SUM('Models'[revenue])
+			```
+		formatString: \$#,0
+		displayFolder: Definitions
+
+	measure 'base oee' = ```
+			DIVIDE(SUM('Factory'[good_ideal_minutes]), SUM('Factory'[planned_minutes]))
+			```
+		formatString: 0.0%
+		displayFolder: Definitions
+
+	measure 'base avail' = ```
+			DIVIDE(SUM('Factory'[planned_minutes]) - SUM('Factory'[downtime_minutes]), SUM('Factory'[planned_minutes]))
+			```
+		formatString: 0.0%
+		displayFolder: Definitions
+
+	measure 'base perf' = ```
+			DIVIDE(SUM('Factory'[ideal_minutes]), SUM('Factory'[planned_minutes]) - SUM('Factory'[downtime_minutes]))
+			```
+		formatString: 0.0%
+		displayFolder: Definitions
+
+	measure 'base quality' = ```
+			DIVIDE(SUM('Factory'[good_units]), SUM('Factory'[total_units]))
+			```
+		formatString: 0.0%
+		displayFolder: Definitions
+
+	measure 'base bikes' = ```
+			CALCULATE(SUM('Factory'[good_units]), KEEPFILTERS('Factory'[line] IN {"Assembly"}))
+			```
+		formatString: #,0
+		displayFolder: Definitions
+
+	measure 'base down' = ```
+			SUM('Factory'[downtime_minutes])
+			```
+		formatString: #,0
+		displayFolder: Definitions
+
+	measure 'Raw' = ```
+			SWITCH(SELECTEDVALUE('Metric'[Key]),
+			    "revenue", [base revenue],
+			    "wins", [base wins],
+			    "deal", [base deal],
+			    "leads", [base leads],
+			    "bookings", [base bookings],
+			    "attended", [base attended],
+			    "bookrate", [base bookrate],
+			    "show", [base show],
+			    "winrate", [base winrate],
+			    "spend", [base spend],
+			    "cpl", [base cpl],
+			    "cpb", [base cpb],
+			    "cac", [base cac],
+			    "roas", [base roas],
+			    "repmeet", [base repmeet],
+			    "repshow", [base repshow],
+			    "repwin", [base repwin],
+			    "repwins", [base repwins],
+			    "reprev", [base reprev],
+			    "sold", [base sold],
+			    "modelrev", [base modelrev],
+			    "oee", [base oee],
+			    "avail", [base avail],
+			    "perf", [base perf],
+			    "quality", [base quality],
+			    "bikes", [base bikes],
+			    "down", [base down])
+			```
+		displayFolder: Definitions
+
+	measure 'Start' = ```
+			IF(SELECTEDVALUE('Period'[Period]) = "Custom dates", INT(MIN('Custom dates'[Day])), SELECTEDVALUE('Period'[From day], 46298))
+			```
+		formatString: 0
+		displayFolder: Answers
+
+	measure 'End' = ```
+			IF(SELECTEDVALUE('Period'[Period]) = "Custom dates", INT(MAX('Custom dates'[Day])), SELECTEDVALUE('Period'[To day], 46387))
+			```
+		formatString: 0
+		displayFolder: Answers
+
+	measure 'Value' = ```
+			VAR s = [Start]
+			VAR e = [End]
+			RETURN CALCULATE([Raw], REMOVEFILTERS('Date'), 'Date'[Day no] >= s && 'Date'[Day no] <= e)
+			```
+		displayFolder: Answers
+
+	measure 'Previous' = ```
+			VAR s = [Start]
+			VAR e = [End]
+			VAR n = e - s + 1
+			RETURN IF(s - n >= 45839, CALCULATE([Raw], REMOVEFILTERS('Date'), 'Date'[Day no] >= s - n && 'Date'[Day no] <= s - 1))
+			```
+		displayFolder: Answers
+
+	measure 'Kind' = ```
+			IF(ISBLANK([Value]), BLANK(), SELECTEDVALUE('Metric'[Format]))
+			```
+		displayFolder: Answers
+
+	measure 'Text' = ```
+			VAR v = [Value]
+			VAR kind = SELECTEDVALUE('Metric'[Format])
+			RETURN IF(ISBLANK(v), BLANK(), SWITCH(kind,
+			    "pct", FORMAT(v, "0.0%", "en-US"),
+			    "x", FORMAT(v, "0.0", "en-US") & "x",
+			    "min", IF(v >= 600, FORMAT(v / 60, "#,0", "en-US") & " h", FORMAT(v, "#,0", "en-US") & " min"),
+			    "money", IF(v >= 1000000, "$" & FORMAT(v / 1000000, "0.00", "en-US") & "M", IF(v >= 100000, "$" & FORMAT(v / 1000, "#,0", "en-US") & "K", "$" & FORMAT(v, "#,0", "en-US"))),
+			    FORMAT(v, "#,0", "en-US")))
+			```
+		displayFolder: Answers
+
+	measure 'Before' = ```
+			VAR v = [Previous]
+			VAR kind = SELECTEDVALUE('Metric'[Format])
+			RETURN IF(ISBLANK(v), BLANK(), SWITCH(kind,
+			    "pct", FORMAT(v, "0.0%", "en-US"),
+			    "x", FORMAT(v, "0.0", "en-US") & "x",
+			    "min", IF(v >= 600, FORMAT(v / 60, "#,0", "en-US") & " h", FORMAT(v, "#,0", "en-US") & " min"),
+			    "money", IF(v >= 1000000, "$" & FORMAT(v / 1000000, "0.00", "en-US") & "M", IF(v >= 100000, "$" & FORMAT(v / 1000, "#,0", "en-US") & "K", "$" & FORMAT(v, "#,0", "en-US"))),
+			    FORMAT(v, "#,0", "en-US")))
+			```
+		displayFolder: Answers
+
+	measure 'Sort' = ```
+			SELECTEDVALUE('Metric'[Order])
+			```
+		formatString: 0
+		displayFolder: Answers
+
+	measure 'Top of scale' = ```
+			IF(SELECTEDVALUE('Metric'[Key]) IN {"winrate", "repwin", "bookrate"}, 0.5, 1)
+			```
+		formatString: 0.0
+		displayFolder: Answers
+
+	measure 'Move' = ```
+			VAR a = [Value]
+			VAR b = [Previous]
+			VAR points = SELECTEDVALUE('Metric'[Format]) = "pct"
+			VAR d = IF(points, 100 * (a - b), 100 * DIVIDE(a - b, b))
+			RETURN IF(ISBLANK(a) || ISBLANK(b), BLANK(), IF(ABS(d) < IF(points, 0.05, 0.5), 0, d))
+			```
+		formatString: 0.0
+		displayFolder: Answers
+
+	measure 'Change' = ```
+			VAR d = [Move]
+			VAR points = SELECTEDVALUE('Metric'[Format]) = "pct"
+			RETURN IF(ISBLANK(d), "No earlier period", IF(d = 0, "No change", IF(d > 0, UNICHAR(9650), UNICHAR(9660)) & " " & FORMAT(ABS(d), IF(points, "0.0", "0"), "en-US") & IF(points, " pts", "%")))
+			```
+		displayFolder: Answers
+
+	measure 'Tone' = ```
+			VAR d = [Move]
+			RETURN IF(d = 0, 0, SIGN(d * SELECTEDVALUE('Metric'[Up])))
+			```
+		formatString: 0
+		displayFolder: Answers
+
+	measure 'Step order' = ```
+			SWITCH(SELECTEDVALUE('Metric'[Key]), "leads", 0, "bookings", 1, "attended", 2, "wins", 3)
+			```
+		formatString: 0
+		displayFolder: Answers
+
+	measure 'Showing' = ```
+			VAR s = [Start]
+			VAR e = [End]
+			RETURN IF(s = e, FORMAT(s, "mmm d, yyyy", "en-US"), FORMAT(s, "mmm d, yyyy", "en-US") & " to " & FORMAT(e, "mmm d, yyyy", "en-US"))
+			    & IF(ISFILTERED('Marketing'[channel]), "  |  " & CONCATENATEX(VALUES('Marketing'[channel]), 'Marketing'[channel], " + "), "")
+			    & IF(ISFILTERED('Reps'[owner]), "  |  " & CONCATENATEX(VALUES('Reps'[owner]), 'Reps'[owner], " + "), "")
+			    & IF(ISFILTERED('Line'[Line]), "  |  " & CONCATENATEX(VALUES('Line'[Line]), 'Line'[Line], " + "), "")
+			    & IF(ISFILTERED('Models'[model]), "  |  " & CONCATENATEX(VALUES('Models'[model]), 'Models'[model], " + "), "")
+			```
+		displayFolder: Answers
+
+	measure 'Pick value' = ```
+			CALCULATE([Value], TREATAS(VALUES('Pick'[Pick key]), 'Metric'[Key]))
+			```
+		displayFolder: Picked metric
+
+	measure 'Pick previous' = ```
+			CALCULATE([Previous], TREATAS(VALUES('Pick'[Pick key]), 'Metric'[Key]))
+			```
+		displayFolder: Picked metric
+
+	measure 'Pick text' = ```
+			CALCULATE([Text], TREATAS(VALUES('Pick'[Pick key]), 'Metric'[Key]))
+			```
+		displayFolder: Picked metric
+
+	measure 'Pick before' = ```
+			CALCULATE([Before], TREATAS(VALUES('Pick'[Pick key]), 'Metric'[Key]))
+			```
+		displayFolder: Picked metric
+
+	measure 'Pick rank' = ```
+			IF(ISBLANK([Pick value]), BLANK(), -[Pick value])
+			```
+		displayFolder: Picked metric
+
+	measure 'Pick title' = ```
+			CALCULATE(SELECTEDVALUE('Metric'[Label]), TREATAS(VALUES('Pick'[Pick key]), 'Metric'[Key]))
+			```
+		displayFolder: Picked metric
+
+	measure 'Point start' = ```
+			VAR s = [Start]
+			VAR e = [End]
+			VAR d = MAX('Date'[Day no])
+			VAR n = e - s + 1
+			VAR monthly = MAX(INT(EOMONTH(d, -1)) + 1, s)
+			RETURN IF(HASONEVALUE('Date'[Day no]) && d >= s && d <= e,
+			    IF(n <= 31, d, IF(n <= 184, IF(MOD(e - d, 7) = 0, MAX(d - 6, s)), IF(d = e || d = INT(EOMONTH(d, 0)), monthly))))
+			```
+		formatString: 0
+		displayFolder: Trend
+
+	measure 'Point date' = ```
+			VAR a = [Point start]
+			RETURN IF(ISBLANK(a), BLANK(), DATE(1899, 12, 30) + a)
+			```
+		formatString: mmm d, yyyy
+		displayFolder: Trend
+
+	measure 'Point value' = ```
+			VAR a = [Point start]
+			VAR d = MAX('Date'[Day no])
+			RETURN IF(ISBLANK(a), BLANK(), CALCULATE(CALCULATE([Raw], TREATAS(VALUES('Pick'[Pick key]), 'Metric'[Key])), REMOVEFILTERS('Date'), 'Date'[Day no] >= a && 'Date'[Day no] <= d))
+			```
+		displayFolder: Trend
+
+	measure 'Point previous' = ```
+			VAR s = [Start]
+			VAR e = [End]
+			VAR n = e - s + 1
+			VAR a = [Point start]
+			VAR d = MAX('Date'[Day no])
+			RETURN IF(ISBLANK(a) || s - n < 45839, BLANK(), CALCULATE(CALCULATE([Raw], TREATAS(VALUES('Pick'[Pick key]), 'Metric'[Key])), REMOVEFILTERS('Date'), 'Date'[Day no] >= a - n && 'Date'[Day no] <= d - n))
+			```
+		displayFolder: Trend
+
+	measure 'Point kind' = ```
+			IF(ISBLANK([Point start]), BLANK(), CALCULATE(SELECTEDVALUE('Metric'[Format]), TREATAS(VALUES('Pick'[Pick key]), 'Metric'[Key])))
+			```
+		displayFolder: Trend
+
+	measure 'Point period' = ```
+			VAR a = [Point start]
+			VAR d = MAX('Date'[Day no])
+			RETURN IF(ISBLANK(a), BLANK(), IF(a = d, FORMAT(a, "mmm d, yyyy", "en-US"), FORMAT(a, "mmm d, yyyy", "en-US") & " to " & FORMAT(d, "mmm d, yyyy", "en-US")))
+			```
+		displayFolder: Trend
+
+	measure 'Point text' = ```
+			VAR v = [Point value]
+			VAR kind = [Point kind]
+			RETURN IF(ISBLANK(v), BLANK(), SWITCH(kind,
+			    "pct", FORMAT(v, "0.0%", "en-US"),
+			    "x", FORMAT(v, "0.0", "en-US") & "x",
+			    "min", IF(v >= 600, FORMAT(v / 60, "#,0", "en-US") & " h", FORMAT(v, "#,0", "en-US") & " min"),
+			    "money", IF(v >= 1000000, "$" & FORMAT(v / 1000000, "0.00", "en-US") & "M", IF(v >= 100000, "$" & FORMAT(v / 1000, "#,0", "en-US") & "K", "$" & FORMAT(v, "#,0", "en-US"))),
+			    FORMAT(v, "#,0", "en-US")))
+			```
+		displayFolder: Trend
+
+	measure 'Point before' = ```
+			VAR v = [Point previous]
+			VAR kind = [Point kind]
+			RETURN IF(ISBLANK(v), BLANK(), SWITCH(kind,
+			    "pct", FORMAT(v, "0.0%", "en-US"),
+			    "x", FORMAT(v, "0.0", "en-US") & "x",
+			    "min", IF(v >= 600, FORMAT(v / 60, "#,0", "en-US") & " h", FORMAT(v, "#,0", "en-US") & " min"),
+			    "money", IF(v >= 1000000, "$" & FORMAT(v / 1000000, "0.00", "en-US") & "M", IF(v >= 100000, "$" & FORMAT(v / 1000, "#,0", "en-US") & "K", "$" & FORMAT(v, "#,0", "en-US"))),
+			    FORMAT(v, "#,0", "en-US")))
+			```
+		displayFolder: Trend
+
+	measure 'Point mark' = ```
+			VAR a = [Point start]
+			VAR d = MAX('Date'[Day no])
+			VAR k = SELECTEDVALUE('Pick'[Pick key])
+			RETURN IF(NOT ISBLANK(a) && k IN {"show", "repshow"} && a <= 46082 && d >= 46082, "Visit reminders start")
+			```
+		displayFolder: Trend
+
+	measure 'Day bookings' = ```
+			VAR e = [End]
+			VAR d = MAX('Date'[Day no])
+			RETURN IF(HASONEVALUE('Date'[Day no]) && d <= e && d > e - 364, [base bookings] + 0)
+			```
+		formatString: #,0
+		displayFolder: Calendar
+
+	measure 'Day text' = ```
+			IF(ISBLANK([Day bookings]), BLANK(), FORMAT([Day bookings], "#,0", "en-US"))
+			```
+		displayFolder: Calendar
+
+	measure 'Stop minutes' = ```
+			VAR s = [Start]
+			VAR e = [End]
+			RETURN CALCULATE(SUM('Downtime'[minutes]), REMOVEFILTERS('Date'), 'Date'[Day no] >= s && 'Date'[Day no] <= e)
+			```
+		formatString: #,0
+		displayFolder: Factory
+
+	measure 'Stop minutes before' = ```
+			VAR s = [Start]
+			VAR e = [End]
+			VAR n = e - s + 1
+			RETURN IF(s - n >= 45839, CALCULATE(SUM('Downtime'[minutes]), REMOVEFILTERS('Date'), 'Date'[Day no] >= s - n && 'Date'[Day no] <= s - 1))
+			```
+		formatString: #,0
+		displayFolder: Factory
+
+	measure 'Stop text' = ```
+			VAR v = [Stop minutes]
+			VAR kind = "min"
+			RETURN IF(ISBLANK(v), BLANK(), SWITCH(kind,
+			    "pct", FORMAT(v, "0.0%", "en-US"),
+			    "x", FORMAT(v, "0.0", "en-US") & "x",
+			    "min", IF(v >= 600, FORMAT(v / 60, "#,0", "en-US") & " h", FORMAT(v, "#,0", "en-US") & " min"),
+			    "money", IF(v >= 1000000, "$" & FORMAT(v / 1000000, "0.00", "en-US") & "M", IF(v >= 100000, "$" & FORMAT(v / 1000, "#,0", "en-US") & "K", "$" & FORMAT(v, "#,0", "en-US"))),
+			    FORMAT(v, "#,0", "en-US")))
+			```
+		displayFolder: Factory
+
+	measure 'Stop before' = ```
+			VAR v = [Stop minutes before]
+			VAR kind = "min"
+			RETURN IF(ISBLANK(v), BLANK(), SWITCH(kind,
+			    "pct", FORMAT(v, "0.0%", "en-US"),
+			    "x", FORMAT(v, "0.0", "en-US") & "x",
+			    "min", IF(v >= 600, FORMAT(v / 60, "#,0", "en-US") & " h", FORMAT(v, "#,0", "en-US") & " min"),
+			    "money", IF(v >= 1000000, "$" & FORMAT(v / 1000000, "0.00", "en-US") & "M", IF(v >= 100000, "$" & FORMAT(v / 1000, "#,0", "en-US") & "K", "$" & FORMAT(v, "#,0", "en-US"))),
+			    FORMAT(v, "#,0", "en-US")))
+			```
+		displayFolder: Factory
+
+	measure 'Stop rank' = ```
+			IF(ISBLANK([Stop minutes]), BLANK(), -[Stop minutes])
+			```
+		displayFolder: Factory
+
+	measure 'revenue in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "revenue")
+			```
+		formatString: \$#,0
+		displayFolder: For tables
+
+	measure 'wins in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "wins")
+			```
+		formatString: #,0
+		displayFolder: For tables
+
+	measure 'deal in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "deal")
+			```
+		formatString: \$#,0
+		displayFolder: For tables
+
+	measure 'leads in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "leads")
+			```
+		formatString: #,0
+		displayFolder: For tables
+
+	measure 'bookings in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "bookings")
+			```
+		formatString: #,0
+		displayFolder: For tables
+
+	measure 'attended in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "attended")
+			```
+		formatString: #,0
+		displayFolder: For tables
+
+	measure 'bookrate in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "bookrate")
+			```
+		formatString: 0.0%
+		displayFolder: For tables
+
+	measure 'show in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "show")
+			```
+		formatString: 0.0%
+		displayFolder: For tables
+
+	measure 'winrate in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "winrate")
+			```
+		formatString: 0.0%
+		displayFolder: For tables
+
+	measure 'spend in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "spend")
+			```
+		formatString: \$#,0
+		displayFolder: For tables
+
+	measure 'cpl in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "cpl")
+			```
+		formatString: \$#,0
+		displayFolder: For tables
+
+	measure 'cpb in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "cpb")
+			```
+		formatString: \$#,0
+		displayFolder: For tables
+
+	measure 'cac in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "cac")
+			```
+		formatString: \$#,0
+		displayFolder: For tables
+
+	measure 'roas in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "roas")
+			```
+		formatString: 0.0"x"
+		displayFolder: For tables
+
+	measure 'repmeet in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "repmeet")
+			```
+		formatString: #,0
+		displayFolder: For tables
+
+	measure 'repshow in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "repshow")
+			```
+		formatString: 0.0%
+		displayFolder: For tables
+
+	measure 'repwin in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "repwin")
+			```
+		formatString: 0.0%
+		displayFolder: For tables
+
+	measure 'repwins in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "repwins")
+			```
+		formatString: #,0
+		displayFolder: For tables
+
+	measure 'reprev in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "reprev")
+			```
+		formatString: \$#,0
+		displayFolder: For tables
+
+	measure 'sold in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "sold")
+			```
+		formatString: #,0
+		displayFolder: For tables
+
+	measure 'modelrev in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "modelrev")
+			```
+		formatString: \$#,0
+		displayFolder: For tables
+
+	measure 'oee in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "oee")
+			```
+		formatString: 0.0%
+		displayFolder: For tables
+
+	measure 'avail in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "avail")
+			```
+		formatString: 0.0%
+		displayFolder: For tables
+
+	measure 'perf in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "perf")
+			```
+		formatString: 0.0%
+		displayFolder: For tables
+
+	measure 'quality in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "quality")
+			```
+		formatString: 0.0%
+		displayFolder: For tables
+
+	measure 'bikes in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "bikes")
+			```
+		formatString: #,0
+		displayFolder: For tables
+
+	measure 'down in period' = ```
+			CALCULATE([Value], REMOVEFILTERS('Metric'), 'Metric'[Key] = "down")
+			```
+		formatString: #,0
+		displayFolder: For tables
+
+	measure 'Loss from' = ```
+			VAR a = [avail in period]
+			VAR p = [perf in period]
+			VAR o = [oee in period]
+			RETURN SWITCH(SELECTEDVALUE('Step'[Step no]), 0, 0, 1, a, 2, a * p, 3, o, 4, 0)
+			```
+		formatString: 0.0%
+		displayFolder: Factory
+
+	measure 'Loss to' = ```
+			VAR a = [avail in period]
+			VAR p = [perf in period]
+			VAR o = [oee in period]
+			RETURN SWITCH(SELECTEDVALUE('Step'[Step no]), 0, 1, 1, 1, 2, a, 3, a * p, 4, o)
+			```
+		formatString: 0.0%
+		displayFolder: Factory
+
+	measure 'Loss text' = ```
+			FORMAT([Loss to] - [Loss from], "0.0%", "en-US")
+			```
+		displayFolder: Factory
+
+	column 'Key'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Key
+
+	column 'Label'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Label
+
+	column 'Format'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Format
+
+	column 'What it means'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: What it means
+
+	column 'Formula'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Formula
+
+	column 'Good direction'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Good direction
+
+	column 'Source table'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Source table
+
+	column 'Up'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Up
+
+	column 'Order'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Order
+
+	partition 'Metric' = m
+		mode: import
+		source = let Rows = Json.Document(Binary.Decompress(Binary.FromText("pZdfcxsnEMC/yo6fmhnFid3EaR+dNkkf4klqT5IHjyeDjpWOMQdX4KTq22dZuBNnyZbPfhEIAfvbZf/p+vrI4QpNh0ezo8th1liDGxq/C90h2AVIFNrD2poZWAOhRqi09cosQYrNMe3c3vKPWtboQHmYYwjoaGlptTxuhLvFQEd+SqE03X4ye30zuz5aK+Npz480KBPo8+9D4vKhCbJOoqyoBu05X6ETS4T8tdc26w9SrZRECfMNRDmFevAKpks+jZI1ChnPfc5j0vMr2lYjrGsLwt+SyIV1UFkTRBUG1UnlOG5AOKdWKCNPf90EjN8jxtzaW1qNR99vpwnmAvmEB1/VKDuNcoRAXhCn+YYIUVw2geNN5BC0yZCNS7E1arkLs6Z7MblA54NtSIqv7Zps1bUDX5N2997R9IcLMRMI3/aWciLg1lKQv7ZVKMxXegu/CqjE1KJTVpZ2Iu95wrudRZqoMu25omGMMbJeyTLYQHZ4DB+70DksFi0YG8jVOhP2WoxYyxumIb/LcZ1JKbTH0DHW97KyEjv2iyFX8jztVf9gO7Z0MmYACf20j/6LOEIrlIRA4Sih1SJQPDacAPrdn8n1HiPv5cnszyiwamOG+cv6EBXi9y9k9hi7TrRwtkkwVS2MQUqH1ujNgFL40gSkk9eJaV4yZfc8gDU48SPIisQwBY5TdCWqEo7e/gAYe8cjoHLingLEmdtZEc9dfjm/ouH/ok7sEVpwicw6Lh+9H02pXJy5HbYxAA4nTI6hOZcMoENT86EXGv1POlgAvMkAz8xCz8sz+8DeZrDkJTt5ZsDKtSulFJqKQJdXokH2itm9uegYLrFCE7arlTDgg9KaOxKcgbd8tRbksFR+PGhyfvpYPzFz7VPzbKvmTqv0Y3D/Zq+299XIA33MPox3GYO8eW+3OIqLaTSH28d9QCmlW46CCxusqzYV7YK8lAOj+CGXloPdbGdUeLBMW4m6AOFUz4sj27A/xdUHW2pu+lBUddr7jA57THXKyd5iPPLlw4chKq5q4ZiAChxlLYoH1WAKitZZ2VW0tLQUJ2wF8llQkTWmrtR88o9prVGmCxh9vL8srzyAuaDm1rpNAcqJX6zoOzfnNIq50ipsBuavJepahdp2geLQtlycf7sjHF5Sg7M2vDkvvXgmIpcC8uEFd+0u9gXCVNtUczlYCMRSUGyNrEZdrNKpi9XKUF7u0t+Ku0Z8jCKTsLl0/NeJbMx/h1mi/sYv3NtT4gKr4IcnTu//itqhQJSHYmJXOJeNubplU5dhOO+UDkOAftrKYifUuAhsqnPvsZnrDdtsTDWJg6tEtGP8Z5nNGSOSi8ZFtjSL7h/Is2+1GJtRT480CpVIcvdV7m8s7uBQW3F6dnPzCw==", BinaryEncoding.Base64), Compression.Deflate)), Table = Table.TransformColumnTypes(Table.FromRows(Rows, {"Key", "Label", "Format", "What it means", "Formula", "Good direction", "Source table", "Up", "Order"}), {{"Key", type text}, {"Label", type text}, {"Format", type text}, {"What it means", type text}, {"Formula", type text}, {"Good direction", type text}, {"Source table", type text}, {"Up", Int64.Type}, {"Order", Int64.Type}}, "en-US") in Table

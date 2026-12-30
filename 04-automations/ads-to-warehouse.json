@@ -1,0 +1,201 @@
+{
+  "name": "Dustmoor - Ads to warehouse",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 * * *"
+            }
+          ]
+        }
+      },
+      "id": "every-day-06-00",
+      "name": "Every day 06:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://ads.example.com/v1/report",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "since",
+              "value": "={{ $now.minus({days: 3}).toISODate() }}"
+            },
+            {
+              "name": "until",
+              "value": "={{ $now.minus({days: 1}).toISODate() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "get-last-3-days-of-ads",
+      "name": "Get last 3 days of ads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Ad platforms correct recent days, so each run replaces the last 3 days.\nconst rows = $input.first().json.data ?? [];\nconst seen = new Map();\nconst problems = [];\nfor (const r of rows) {\n  const spend = Number(r.spend);\n  if (!r.date || !r.campaign || !Number.isFinite(spend) || spend < 0) { problems.push(r); continue; }\n  // Same day and campaign twice means the API repeated a page: keep one.\n  seen.set(r.date + '|' + r.channel + '|' + r.campaign, {\n    date: r.date, channel: r.channel, campaign: r.campaign,\n    impressions: Number(r.impressions) || 0, clicks: Number(r.clicks) || 0, spend });\n}\nconst clean = [...seen.values()];\nreturn [{ json: { rows: clean, rejected: problems.length, ok: clean.length > 0 && problems.length === 0 } }];"
+      },
+      "id": "clean-and-validate",
+      "name": "Clean and validate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "is-the-data-safe-",
+      "name": "Is the data safe?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://warehouse.example.com/v1/ads/replace-days",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ rows: $json.rows }) }}",
+        "options": {}
+      },
+      "id": "replace-days-in-warehouse",
+      "name": "Replace days in warehouse",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        980,
+        -110
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#your-test-channel"
+        },
+        "text": "=Ads load stopped. Good rows: {{ $json.rows.length }}. Rejected rows: {{ $json.rejected }}. The warehouse still has the previous load.",
+        "otherOptions": {}
+      },
+      "id": "warn-the-owner",
+      "name": "Warn the owner",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        980,
+        110
+      ]
+    }
+  ],
+  "connections": {
+    "Every day 06:00": {
+      "main": [
+        [
+          {
+            "node": "Get last 3 days of ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get last 3 days of ads": {
+      "main": [
+        [
+          {
+            "node": "Clean and validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean and validate": {
+      "main": [
+        [
+          {
+            "node": "Is the data safe?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is the data safe?": {
+      "main": [
+        [
+          {
+            "node": "Replace days in warehouse",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Warn the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Amsterdam"
+  },
+  "pinData": {}
+}

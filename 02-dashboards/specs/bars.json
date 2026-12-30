@@ -1,0 +1,19 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Ranked bars. The dark tick is the period before. Fields: Name, Order, Value, Previous, Text, Before. In Power BI a click filters the page.",
+  "data": {"name": "dataset"},
+  "width": "container", "height": "container",
+  "autosize": {"type": "fit", "contains": "padding", "resize": true},
+  "transform": [{"filter": "isValid(datum.Name) && isValid(datum.Value)"}, {"calculate": "max(datum.Value, isValid(datum.Previous) ? datum.Previous : 0)", "as": "edge"}],
+  "encoding": {
+    "y": {"field": "Name", "type": "nominal", "sort": {"field": "Order", "op": "min"}, "axis": {"title": null, "ticks": false, "domain": false, "labelPadding": 10, "labelLimit": 150}},
+    "tooltip": [{"field": "Name", "title": "Name"}, {"field": "Text", "title": "Value"}, {"field": "Before", "title": "Period before"}]
+  },
+  "layer": [
+    {"mark": {"type": "bar", "color": "#4a8fdc", "height": {"band": 0.62}, "cornerRadiusEnd": 3, "cursor": "pointer"},
+     "encoding": {"x": {"field": "Value", "type": "quantitative", "axis": null, "scale": {"zero": true, "nice": false, "range": [0, {"expr": "width - 76"}]}},
+       "opacity": {"condition": {"test": "datum.__selected__ === 'off'", "value": 0.3}, "value": 1}}},
+    {"transform": [{"filter": "isValid(datum.Previous)"}], "mark": {"type": "tick", "color": "#ece3d1", "thickness": 2, "height": {"band": 0.86}}, "encoding": {"x": {"field": "Previous", "type": "quantitative"}}},
+    {"mark": {"type": "text", "align": "left", "dx": 8, "color": "#ece3d1", "fontWeight": 600}, "encoding": {"x": {"field": "edge", "type": "quantitative"}, "text": {"field": "Text"}}}
+  ]
+}

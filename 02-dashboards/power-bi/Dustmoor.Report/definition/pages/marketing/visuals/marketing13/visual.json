@@ -1,0 +1,390 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "marketing13",
+  "position": {
+    "x": 582,
+    "y": 218,
+    "z": 13000,
+    "width": 1280,
+    "height": 230,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Label"
+                }
+              },
+              "queryRef": "Metric.Label",
+              "nativeQueryRef": "Label",
+              "displayName": "Label"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Text"
+                }
+              },
+              "queryRef": "Metric.Text",
+              "nativeQueryRef": "Text",
+              "displayName": "Text"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Change"
+                }
+              },
+              "queryRef": "Metric.Change",
+              "nativeQueryRef": "Change",
+              "displayName": "Change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Tone"
+                }
+              },
+              "queryRef": "Metric.Tone",
+              "nativeQueryRef": "Tone",
+              "displayName": "Tone"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metric"
+                    }
+                  },
+                  "Property": "Sort"
+                }
+              },
+              "queryRef": "Metric.Sort",
+              "nativeQueryRef": "Sort",
+              "displayName": "Order"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v5.json\",\"description\":\"Odometers, one for each metric. Fields: Label, Text, Change, Tone (-1, 0, 1), Order. The digits roll once and stop.\",\"width\":{\"signal\":\"pbiContainerWidth\"},\"height\":{\"signal\":\"pbiContainerHeight\"},\"padding\":0,\"signals\":[{\"name\":\"n\",\"update\":\"max(length(data(''dataset'')), 1)\"},{\"name\":\"lines\",\"update\":\"n > 5 ? 2 : 1\"},{\"name\":\"cols\",\"update\":\"ceil(n / lines)\"},{\"name\":\"cw\",\"update\":\"width / cols\"},{\"name\":\"ch\",\"update\":\"height / lines\"},{\"name\":\"dw\",\"update\":\"min((cw - 28) / 7.6, 34)\"},{\"name\":\"start\",\"init\":\"now()\"},{\"name\":\"t\",\"init\":\"0\",\"on\":[{\"events\":\"timer{50}\",\"update\":\"min((now() - start) / 1000, 2)\"}]},{\"name\":\"left\",\"update\":\"t < 1.4 ? pow(1 - t / 1.4, 3) : 0\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"counter\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"isValid(datum.Label)\"},{\"type\":\"window\",\"sort\":{\"field\":\"Order\"},\"ops\":[\"row_number\"],\"as\":[\"i\"]},{\"type\":\"formula\",\"as\":\"x\",\"expr\":\"((datum.i - 1) % cols) * cw + 14\"},{\"type\":\"formula\",\"as\":\"y\",\"expr\":\"floor((datum.i - 1) / cols) * ch + ch / 2\"},{\"type\":\"formula\",\"as\":\"chars\",\"expr\":\"split(isValid(datum.Text) ? datum.Text : ''n/a'', '''')\"}]},{\"name\":\"digit\",\"source\":\"counter\",\"transform\":[{\"type\":\"flatten\",\"fields\":[\"chars\"],\"index\":\"k\",\"as\":[\"char\"]},{\"type\":\"formula\",\"as\":\"number\",\"expr\":\"test(/[0-9]/, datum.char)\"}]}],\"marks\":[{\"type\":\"text\",\"from\":{\"data\":\"counter\"},\"encode\":{\"update\":{\"x\":{\"field\":\"x\"},\"y\":{\"signal\":\"datum.y - dw * 1.05\"},\"text\":{\"field\":\"Label\"},\"baseline\":{\"value\":\"bottom\"},\"fill\":{\"value\":\"#d8cbb3\"},\"font\":{\"value\":\"Libre Franklin, Trebuchet MS\"},\"fontWeight\":{\"value\":600},\"fontSize\":{\"value\":15}}}},{\"type\":\"rect\",\"from\":{\"data\":\"digit\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x + datum.k * dw\"},\"width\":{\"signal\":\"dw - 2\"},\"y\":{\"signal\":\"datum.y - dw * 0.8\"},\"height\":{\"signal\":\"dw * 1.5\"},\"fill\":{\"value\":\"#141210\"},\"fillOpacity\":{\"signal\":\"datum.number ? 1 : 0\"},\"stroke\":{\"value\":\"#474036\"},\"strokeOpacity\":{\"signal\":\"datum.number ? 1 : 0\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"digit\"},\"encode\":{\"update\":{\"x\":{\"signal\":\"datum.x + (datum.k + 0.5) * dw - 1\"},\"y\":{\"signal\":\"datum.y - dw * 0.03\"},\"text\":{\"signal\":\"datum.number ? toString((toNumber(datum.char) + ceil(left * (12 + 6 * datum.k))) % 10) : datum.char\"},\"align\":{\"value\":\"center\"},\"baseline\":{\"value\":\"middle\"},\"fill\":{\"value\":\"#ffffff\"},\"font\":{\"value\":\"Libre Franklin, Trebuchet MS\"},\"fontWeight\":{\"value\":700},\"fontSize\":{\"signal\":\"dw * 0.95\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"counter\"},\"encode\":{\"update\":{\"x\":{\"field\":\"x\"},\"y\":{\"signal\":\"datum.y + dw * 1.0\"},\"text\":{\"field\":\"Change\"},\"baseline\":{\"value\":\"top\"},\"fill\":{\"signal\":\"datum.Tone > 0 ? ''#5cc27a'' : datum.Tone < 0 ? ''#f0776d'' : ''#f0c04a''\"},\"font\":{\"value\":\"Libre Franklin, Trebuchet MS\"},\"fontWeight\":{\"value\":600},\"fontSize\":{\"value\":15}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"background\":null,\"view\":{\"stroke\":null},\"font\":\"Libre Franklin, Trebuchet MS\",\"text\":{\"font\":\"Libre Franklin, Trebuchet MS\",\"fontSize\":14},\"axis\":{\"labelFont\":\"Libre Franklin, Trebuchet MS\",\"labelFontSize\":13,\"labelColor\":\"#c9bda6\",\"gridColor\":\"#3d3831\",\"domainColor\":\"#7d7362\",\"tickColor\":\"#7d7362\"},\"legend\":{\"labelFont\":\"Libre Franklin, Trebuchet MS\",\"labelFontSize\":13,\"labelColor\":\"#ece3d1\"}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Main numbers and their change from the period before'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fbf62acf077522ed5686",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Metric"
+              }
+            },
+            "Property": "Key"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "x",
+              "Entity": "Metric",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "x"
+                          }
+                        },
+                        "Property": "Key"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'spend'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'leads'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'bookings'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'wins'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'cpl'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'cpb'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'cac'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'roas'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Dustmoor-5c146960.json",
+  "dataColors": [
+    "#4a8fdc",
+    "#c08a2e",
+    "#9a6fd0",
+    "#4fb36c",
+    "#e5675d",
+    "#a89c86"
+  ],
+  "background": "#292622",
+  "foreground": "#ece3d1",
+  "tableAccent": "#4a8fdc",
+  "good": "#5cc27a",
+  "neutral": "#f0c04a",
+  "bad": "#f0776d"
+}

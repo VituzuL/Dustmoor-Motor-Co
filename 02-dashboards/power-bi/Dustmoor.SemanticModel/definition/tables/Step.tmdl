@@ -1,0 +1,22 @@
+table 'Step'
+
+	column 'Step'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Step
+		sortByColumn: 'Step no'
+
+	column 'Step no'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Step no
+
+	column 'Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Type
+
+	partition 'Step' = m
+		mode: import
+		source = let Rows = Json.Document(Binary.Decompress(Binary.FromText("Tco7CoAwEIThq4Spt/B1BMFWsAwpJK4ixF0xEfH2Bm3shu8fa9GHUYQnk9aNQQXhHY4shqR7BJWEoDF+FPQyxymyygKqfqXlmX3K9/qHnepkNk16+NsHzrUhLBnh3AM=", BinaryEncoding.Base64), Compression.Deflate)), Table = Table.TransformColumnTypes(Table.FromRows(Rows, {"Step", "Step no", "Type"}), {{"Step", type text}, {"Step no", Int64.Type}, {"Type", type text}}, "en-US") in Table

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {"name": "dataset"},
+  "width": "container", "height": "container",
+  "autosize": {"type": "fit", "contains": "padding", "resize": true},
+  "encoding": {"x": {"field": "Window", "type": "ordinal", "sort": {"field": "Order"}, "axis": {"title": null, "labelAngle": 0, "domain": false, "ticks": false}}},
+  "layer": [
+    {"mark": {"type": "bar", "cornerRadiusEnd": 3, "size": 34},
+     "encoding": {
+       "y": {"field": "Value", "type": "quantitative", "scale": {"domain": [-0.3, 0.45]}, "axis": {"title": null, "tickCount": 5, "format": ".1f"}},
+       "color": {"field": "Phase", "type": "nominal", "scale": {"domain": ["Discovery", "Test"], "range": ["#a89c86", "#4a8fdc"]}, "legend": {"orient": "top", "title": null, "symbolType": "square"}},
+       "tooltip": [{"field": "Window", "title": "Window"}, {"field": "Phase", "title": "Phase"}, {"field": "Value", "title": "Rank correlation", "format": ".2f"}, {"field": "States", "title": "States"}]}},
+    {"transform": [{"calculate": "max(datum.Value, 0)", "as": "top"}], "mark": {"type": "text", "dy": -8, "color": "#ece3d1", "fontWeight": 600, "fontSize": 13}, "encoding": {"y": {"field": "top", "type": "quantitative"}, "text": {"field": "Value", "format": ".2f"}}},
+    {"mark": {"type": "rule", "color": "#f0c04a", "strokeDash": [6, 4], "strokeWidth": 1.5}, "encoding": {"x": null, "y": {"datum": 0.2}}},
+    {"mark": {"type": "rule", "color": "#7d7362"}, "encoding": {"x": null, "y": {"datum": 0}}}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "From planned time to good motorcycles: each step shows the share of time lost. Fields: Step, Order, From, To, Text, Type (time or loss).",
+  "data": {"name": "dataset"},
+  "width": "container", "height": "container",
+  "autosize": {"type": "fit", "contains": "padding", "resize": true},
+  "transform": [{"filter": "isValid(datum.Step) && isValid(datum.To)"}],
+  "encoding": {"y": {"field": "Step", "type": "nominal", "sort": {"field": "Order", "op": "min"}, "axis": {"title": null, "ticks": false, "domain": false, "labelPadding": 10, "labelLimit": 160}}},
+  "layer": [
+    {"mark": {"type": "bar", "height": {"band": 0.62}, "cornerRadius": 2},
+     "encoding": {"x": {"field": "From", "type": "quantitative", "axis": null, "scale": {"domain": [0, 1.15]}}, "x2": {"field": "To"},
+       "color": {"condition": [{"test": "datum.Type === 'loss'", "value": "#e5675d"}, {"test": "datum.Type === 'good'", "value": "#4fb36c"}], "value": "#4a8fdc"},
+       "tooltip": [{"field": "Step"}, {"field": "Text", "title": "Share of planned time"}]}},
+    {"transform": [{"calculate": "max(datum.From, datum.To)", "as": "edge"}], "mark": {"type": "text", "align": "left", "dx": 8, "color": "#ece3d1", "fontWeight": 600}, "encoding": {"x": {"field": "edge", "type": "quantitative"}, "text": {"field": "Text"}}}
+  ]
+}

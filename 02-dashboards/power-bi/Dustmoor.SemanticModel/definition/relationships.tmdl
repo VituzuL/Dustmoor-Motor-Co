@@ -1,0 +1,27 @@
+relationship 5a031b7a-bf52-5be1-babb-1d511f6cf1f0
+	fromColumn: Marketing.day
+	toColumn: Date.'Day no'
+
+relationship 7cc41e6d-b585-50ce-b6f5-2f58135922d0
+	fromColumn: Reps.day
+	toColumn: Date.'Day no'
+
+relationship 8873fb74-20ce-5537-91e0-64f704ce1233
+	fromColumn: Models.day
+	toColumn: Date.'Day no'
+
+relationship 50734a74-fd77-5268-a93b-2859b98f0b01
+	fromColumn: Factory.day
+	toColumn: Date.'Day no'
+
+relationship 8ae471ea-43f7-59d7-bfaf-453c2090eb52
+	fromColumn: Downtime.day
+	toColumn: Date.'Day no'
+
+relationship a8fce88d-51d8-517d-a0a0-ebb6cab1b8b3
+	fromColumn: Factory.line
+	toColumn: Line.Line
+
+relationship fcd9503b-539e-5243-ad4c-87756df57806
+	fromColumn: Downtime.line
+	toColumn: Line.Line

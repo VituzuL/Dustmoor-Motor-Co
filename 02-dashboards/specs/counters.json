@@ -1,0 +1,46 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Odometers, one for each metric. Fields: Label, Text, Change, Tone (-1, 0, 1), Order. The digits roll once and stop.",
+  "width": {"signal": "pbiContainerWidth"},
+  "height": {"signal": "pbiContainerHeight"},
+  "padding": 0,
+  "signals": [
+    {"name": "n", "update": "max(length(data('dataset')), 1)"},
+    {"name": "lines", "update": "n > 5 ? 2 : 1"},
+    {"name": "cols", "update": "ceil(n / lines)"},
+    {"name": "cw", "update": "width / cols"},
+    {"name": "ch", "update": "height / lines"},
+    {"name": "dw", "update": "min((cw - 28) / 7.6, 34)"},
+    {"name": "start", "init": "now()"},
+    {"name": "t", "init": "0", "on": [{"events": "timer{50}", "update": "min((now() - start) / 1000, 2)"}]},
+    {"name": "left", "update": "t < 1.4 ? pow(1 - t / 1.4, 3) : 0"}
+  ],
+  "data": [
+    {"name": "dataset"},
+    {"name": "counter", "source": "dataset", "transform": [
+      {"type": "filter", "expr": "isValid(datum.Label)"},
+      {"type": "window", "sort": {"field": "Order"}, "ops": ["row_number"], "as": ["i"]},
+      {"type": "formula", "as": "x", "expr": "((datum.i - 1) % cols) * cw + 14"},
+      {"type": "formula", "as": "y", "expr": "floor((datum.i - 1) / cols) * ch + ch / 2"},
+      {"type": "formula", "as": "chars", "expr": "split(isValid(datum.Text) ? datum.Text : 'n/a', '')"}
+    ]},
+    {"name": "digit", "source": "counter", "transform": [{"type": "flatten", "fields": ["chars"], "index": "k", "as": ["char"]}, {"type": "formula", "as": "number", "expr": "test(/[0-9]/, datum.char)"}]}
+  ],
+  "marks": [
+    {"type": "text", "from": {"data": "counter"}, "encode": {"update": {
+      "x": {"field": "x"}, "y": {"signal": "datum.y - dw * 1.05"}, "text": {"field": "Label"}, "baseline": {"value": "bottom"},
+      "fill": {"value": "#d8cbb3"}, "font": {"value": "Libre Franklin, Trebuchet MS"}, "fontWeight": {"value": 600}, "fontSize": {"value": 15}}}},
+    {"type": "rect", "from": {"data": "digit"}, "encode": {"update": {
+      "x": {"signal": "datum.x + datum.k * dw"}, "width": {"signal": "dw - 2"}, "y": {"signal": "datum.y - dw * 0.8"}, "height": {"signal": "dw * 1.5"},
+      "fill": {"value": "#141210"}, "fillOpacity": {"signal": "datum.number ? 1 : 0"}, "stroke": {"value": "#474036"}, "strokeOpacity": {"signal": "datum.number ? 1 : 0"}}}},
+    {"type": "text", "from": {"data": "digit"}, "encode": {"update": {
+      "x": {"signal": "datum.x + (datum.k + 0.5) * dw - 1"}, "y": {"signal": "datum.y - dw * 0.03"},
+      "text": {"signal": "datum.number ? toString((toNumber(datum.char) + ceil(left * (12 + 6 * datum.k))) % 10) : datum.char"},
+      "align": {"value": "center"}, "baseline": {"value": "middle"}, "fill": {"value": "#ffffff"},
+      "font": {"value": "Libre Franklin, Trebuchet MS"}, "fontWeight": {"value": 700}, "fontSize": {"signal": "dw * 0.95"}}}},
+    {"type": "text", "from": {"data": "counter"}, "encode": {"update": {
+      "x": {"field": "x"}, "y": {"signal": "datum.y + dw * 1.0"}, "text": {"field": "Change"}, "baseline": {"value": "top"},
+      "fill": {"signal": "datum.Tone > 0 ? '#5cc27a' : datum.Tone < 0 ? '#f0776d' : '#f0c04a'"},
+      "font": {"value": "Libre Franklin, Trebuchet MS"}, "fontWeight": {"value": 600}, "fontSize": {"value": 15}}}}
+  ]
+}

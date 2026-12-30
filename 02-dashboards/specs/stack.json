@@ -1,0 +1,19 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Units of each model, split by who buys it. Fields: Name, Group, Value, Text.",
+  "data": {"name": "dataset"},
+  "width": "container", "height": "container",
+  "autosize": {"type": "fit", "contains": "padding", "resize": true},
+  "transform": [{"filter": "isValid(datum.Name) && isValid(datum.Value)"}],
+  "encoding": {"y": {"field": "Name", "type": "nominal", "sort": {"field": "Value", "op": "sum", "order": "descending"}, "axis": {"title": null, "ticks": false, "domain": false, "labelPadding": 10}}},
+  "layer": [
+    {"mark": {"type": "bar", "height": {"band": 0.62}, "stroke": "#292622", "strokeWidth": 2, "cursor": "pointer"},
+     "encoding": {
+       "x": {"field": "Value", "type": "quantitative", "axis": null, "scale": {"nice": false, "range": [0, {"expr": "width - 56"}]}},
+       "order": {"field": "Group"},
+       "color": {"field": "Group", "type": "nominal", "scale": {"domain": ["Club", "Dealer", "Rider"], "range": ["#9a6fd0", "#4a8fdc", "#c08a2e"]}, "legend": {"orient": "top", "title": null, "symbolType": "square"}},
+       "opacity": {"condition": {"test": "datum.__selected__ === 'off'", "value": 0.3}, "value": 1},
+       "tooltip": [{"field": "Name", "title": "Model"}, {"field": "Group", "title": "Buyer"}, {"field": "Text", "title": "Units"}]}},
+    {"mark": {"type": "text", "align": "left", "dx": 8, "color": "#ece3d1", "fontWeight": 600}, "encoding": {"x": {"aggregate": "sum", "field": "Value", "type": "quantitative"}, "text": {"aggregate": "sum", "field": "Value", "format": ",.0f"}}}
+  ]
+}

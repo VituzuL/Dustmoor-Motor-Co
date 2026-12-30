@@ -1,0 +1,45 @@
+{
+ "data": [
+  {
+   "deal_id": "D006196",
+   "updated_at": "2026-12-01T14:00:00",
+   "stage": "lost",
+   "model": "Nightjar",
+   "units": 2,
+   "amount": 29018.46
+  },
+  {
+   "deal_id": "D006325",
+   "updated_at": "2026-12-01T14:00:00",
+   "stage": "lost",
+   "model": "Nightjar",
+   "units": 1,
+   "amount": 13621.8
+  },
+  {
+   "deal_id": "D006351",
+   "updated_at": "2026-12-01T14:00:00",
+   "stage": "lost",
+   "model": "Nightjar",
+   "units": 1,
+   "amount": 13757.49
+  },
+  {
+   "deal_id": "D006152",
+   "updated_at": "2026-12-01T15:00:00",
+   "stage": "lost",
+   "model": "Long Mile",
+   "units": 1,
+   "amount": 22294.51
+  },
+  {
+   "deal_id": "D006280",
+   "updated_at": "2026-12-01T15:00:00",
+   "stage": "lost",
+   "model": "Nightjar",
+   "units": 4,
+   "amount": 57734.12
+  }
+ ],
+ "next_cursor": "WyIyMDI2LTEyLTAxVDE1OjAwOjAwIiwgIkQwMDYyODAiXQ=="
+}

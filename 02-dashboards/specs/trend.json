@@ -1,0 +1,25 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "A metric over time. Fields: Date, Period, Value, Previous, Text, Before, Kind (money, pct, x, int, min), Mark (text of an event, or null).",
+  "data": {"name": "dataset"},
+  "width": "container", "height": "container",
+  "autosize": {"type": "fit", "contains": "padding", "resize": true},
+  "transform": [{"filter": "isValid(datum.Date)"}],
+  "encoding": {"x": {"field": "Date", "type": "temporal", "axis": {"title": null, "grid": false, "tickCount": 7, "labelOverlap": true, "format": {"year": "%Y", "quarter": "%b", "month": "%b", "week": "%b %d", "date": "%b %d", "day": "%b %d"}}}},
+  "layer": [
+    {"mark": {"type": "area", "color": "#4a8fdc", "opacity": 0.16}, "encoding": {"y": {"field": "Value", "type": "quantitative", "scale": {"zero": true}, "axis": {"title": null, "tickCount": 5, "labelExpr": "(length(data('dataset')) ? data('dataset')[0].Kind : '') === 'pct' ? format(datum.value, '.0%') : (length(data('dataset')) ? data('dataset')[0].Kind : '') === 'money' ? (datum.value >= 1e6 ? format(datum.value / 1e6, '$,.1f') + 'M' : datum.value >= 1e4 ? format(datum.value / 1e3, '$,.0f') + 'K' : format(datum.value, '$,.0f')) : (length(data('dataset')) ? data('dataset')[0].Kind : '') === 'x' ? format(datum.value, '.1f') + 'x' : format(datum.value, ',.0f')"}}}},
+    {"mark": {"type": "line", "color": "#a89c86", "strokeWidth": 1.5, "strokeDash": [5, 4]}, "encoding": {"y": {"field": "Previous", "type": "quantitative"}}},
+    {"mark": {"type": "line", "color": "#4a8fdc", "strokeWidth": 2.5}, "encoding": {"y": {"field": "Value", "type": "quantitative"}}},
+    {"transform": [{"filter": "isValid(datum.Mark)"}], "mark": {"type": "rule", "color": "#ece3d1", "strokeWidth": 1.5}},
+    {"transform": [{"filter": "isValid(datum.Mark)"}], "mark": {"type": "text", "align": "left", "dx": 6, "y": 8, "color": "#ece3d1", "fontWeight": 600}, "encoding": {"text": {"field": "Mark"}}},
+    {
+      "params": [{"name": "hover", "select": {"type": "point", "on": "pointerover", "nearest": true, "fields": ["Date"], "clear": "pointerout"}}],
+      "mark": {"type": "point", "filled": true, "size": 90, "color": "#4a8fdc", "stroke": "#292622", "strokeWidth": 2},
+      "encoding": {
+        "y": {"field": "Value", "type": "quantitative"},
+        "opacity": {"condition": {"param": "hover", "empty": false, "value": 1}, "value": 0.001},
+        "tooltip": [{"field": "Period", "title": "Period"}, {"field": "Text", "title": "Value"}, {"field": "Before", "title": "Period before"}]
+      }
+    }
+  ]
+}
