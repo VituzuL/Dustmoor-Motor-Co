@@ -1,0 +1,4 @@
+# GitHub language bar: count the SQL and the site in docs, skip the generated data
+*.sql linguist-detectable
+docs/** -linguist-documentation
+docs/data.js linguist-generated
