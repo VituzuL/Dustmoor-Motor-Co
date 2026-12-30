@@ -6,9 +6,9 @@
 
 Code generates all the company data. No client or employer data, name, rule or code is in this repository. The market study is the one exception: it uses public data from the U.S. government.
 
-[![The home page: a photo of a motorcycle above gauges for show rate, win rate and OEE](docs/img/home.jpg)](https://vituzul.github.io/Dustmoor-Motor-Co/)
+[![The home page: a photo of a motorcycle above gauges for show rate, win rate and OEE](docs/img/home.jpg)](https://dustmoor.pages.dev/)
 
-**[Open the site](https://vituzul.github.io/Dustmoor-Motor-Co/)** in English or Portuguese.
+**[Open the site](https://dustmoor.pages.dev/)** in English or Portuguese.
 
 ```mermaid
 flowchart LR
