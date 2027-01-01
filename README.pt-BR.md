@@ -6,7 +6,7 @@ A **Dustmoor** fabrica motos custom old school. A empresa não existe. Eu a inve
 
 Todos os dados da empresa são gerados por código. Nenhum dado, nome, regra ou código de cliente ou empregador está neste repositório. O estudo de mercado é a única exceção: ele usa dados públicos do governo dos Estados Unidos.
 
-[![A página inicial: a foto de uma moto acima de velocímetros com show rate, win rate e OEE](docs/img/home.jpg)](https://dustmoor.pages.dev/?lang=pt)
+[![A página inicial: a foto de uma moto acima do motor que barra dado ruim](docs/img/home.jpg)](https://dustmoor.pages.dev/?lang=pt)
 
 **[Abrir o site](https://dustmoor.pages.dev/?lang=pt)** em português ou inglês.
 

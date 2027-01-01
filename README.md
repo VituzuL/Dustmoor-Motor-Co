@@ -6,7 +6,7 @@
 
 Code generates all the company data. No client or employer data, name, rule or code is in this repository. The market study is the one exception: it uses public data from the U.S. government.
 
-[![The home page: a photo of a motorcycle above gauges for show rate, win rate and OEE](docs/img/home.jpg)](https://dustmoor.pages.dev/)
+[![The home page: a photo of a motorcycle above the V-twin engine that stops bad data](docs/img/home.jpg)](https://dustmoor.pages.dev/)
 
 **[Open the site](https://dustmoor.pages.dev/)** in English or Portuguese.
 

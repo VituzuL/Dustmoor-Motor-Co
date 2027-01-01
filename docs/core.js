@@ -57,10 +57,10 @@ const Core = (() => {
   const last = n => ({ a: clamp(LAST - n + 1), b: LAST });
   const PERIODS = {
     'Today': last(1), 'Yesterday': { a: LAST - 1, b: LAST - 1 }, 'This week': last(W + 1), 'Last week': { a: LAST - W - 7, b: LAST - W - 1 },
-    'Last 7 days': last(7), 'Last 15 days': last(15), 'Last 30 days': last(30), 'Last 90 days': last(90),
+    'Last 7 days': last(7), 'Last 14 days': last(14), 'Last 15 days': last(15), 'Last 30 days': last(30), 'Last 60 days': last(60), 'Last 90 days': last(90), 'Last 180 days': last(180),
     'This month': month(Y, M), 'Last month': month(Y, M - 1),
     'This quarter': { a: month(Y, M - M % 3).a, b: LAST }, 'Last quarter': { a: month(Y, M - M % 3 - 3).a, b: month(Y, M - M % 3 - 1).b },
-    'This year': { a: month(Y, 0).a, b: LAST }, 'Last 12 months': { a: month(Y, M - 11).a, b: LAST }, 'All time': { a: 0, b: LAST },
+    'Last 6 months': { a: month(Y, M - 5).a, b: LAST }, 'This year': { a: month(Y, 0).a, b: LAST }, 'Last 12 months': { a: month(Y, M - 11).a, b: LAST }, 'All time': { a: 0, b: LAST },
   };
   const previous = ({ a, b }) => a - (b - a + 1) < 0 ? null : { a: a - (b - a + 1), b: a - 1 };
 

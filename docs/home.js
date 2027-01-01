@@ -19,24 +19,20 @@ const BIKES = { Coalrunner: ['coalrunner', 'Low, black and loud. The one that se
 const YEAR = D.models.filter(r => r[0] > LAST - 365), units = YEAR.reduce((s, r) => s + r[2], 0);
 $('#models').innerHTML = Core.MODELS.map(m => {
   const rows = YEAR.filter(r => r[1] === m), sold = rows.reduce((s, r) => s + r[2], 0), money = rows.reduce((s, r) => s + r[4], 0), [img, line, alt] = BIKES[m];
-  return `<figure><img src="img/${img}.jpg" width="1000" height="666" loading="lazy" alt="${alt}"><figcaption><h3>${m}</h3><p>${line}</p><dl><div><dt>Motorcycles sold</dt><dd>${fmt(sold)}</dd></div><div><dt>Share of sales</dt><dd>${fmt(sold / units, 'pct')}</dd></div><div><dt>Average price</dt><dd>${fmt(money / sold, 'money')}</dd></div></dl></figcaption></figure>`;
+  return `<figure><img src="img/${img}.jpg" width="1000" height="666" loading="lazy" alt="${alt}"><figcaption><h3>${m}</h3><p>${line}</p><dl><div><dt>Sold</dt><dd>${fmt(sold)}</dd></div><div><dt>Share</dt><dd>${fmt(sold / units, 'pct')}</dd></div><div><dt>Average price</dt><dd>${fmt(money / sold, 'money')}</dd></div></dl></figcaption></figure>`;
 }).join('');
 
-const state = { ...PERIODS['Last 90 days'], metric: 'revenue', channel: null, line: null, model: null };
-const current = () => state.metric;
-const choose = (dim, v) => { state[dim] = state[dim] === v ? null : v; render(); };
-$('#period').innerHTML = Object.keys(PERIODS).map(p => `<option value="${p}"${p === 'Last 90 days' ? ' selected' : ''}>${p}</option>`).join('');
+const state = { ...PERIODS['Last 90 days'], channel: null, line: null, model: null };
 function render() {
-  const k = state.metric, dim = Object.keys(DIMS).find(d => DIMS[d][2] === METRICS[k].src);
   queue = [];
-  $('#live h2').textContent = `${$('#period').value} at Dustmoor`;
-  $('#panel').innerHTML = `<div class="panel"><div class="dials">${['show', 'winrate', 'oee'].map(dial).join('')}</div><div class="meters">${['revenue', 'sold', 'wins', 'spend'].map(meter).join('')}</div></div>
-    <p class="note">${range(state)}. Select a gauge or a counter to change the charts. Changes compare with the period before. Green is better, yellow is about the same, red is worse.</p>
-    <div class="grid">${trendCard(k)}${split(k, dim)}</div>`;
+  $('#panel').innerHTML = `<div class="dials">${['show', 'winrate', 'oee'].map(k => dial(k, true)).join('')}</div><div class="odo">${meter('revenue', true)}${trendPlot('revenue', 190)}</div>`;
   mount();
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-metric]'); if (!b) return; state.metric = b.dataset.metric; render(); $(`[data-metric="${state.metric}"]`).focus({ preventScroll: true }); });
-$('#period').onchange = e => { Object.assign(state, PERIODS[e.target.value]); render(); };
+render();
 let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; clearTimeout(render.t); render.t = setTimeout(render, 200); } });
-document.fonts.ready.then(render);
+$('#range').innerHTML = `<span>${range(state)}.</span> <span>Compared with ${range(previous(state))}.</span> ${TONES}`;
 Engine.start($('#engine'));
+
+// The mouse is a flashlight in the garage.
+const hero = $('.hero');
+hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', e.clientX - r.left + 'px'); hero.style.setProperty('--my', e.clientY - r.top + 'px'); });
